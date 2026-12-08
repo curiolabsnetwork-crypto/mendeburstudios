@@ -134,7 +134,7 @@ function genelCiz() {
 function belgeTaslak(oyun) {
   if (!TASLAK[oyun]) {
     const b = kopya(V.belgeler[oyun] || {});
-    TASLAK[oyun] = {param: b.param || {}, push: b.push || {}, puan: b.puan || {}, popup: b.popup || {}, kapali: b.kapali || {},
+    TASLAK[oyun] = {param: b.param || {}, push: b.push || {}, puan: b.puan || {}, popup: b.popup || {}, reklam: b.reklam || {}, kapali: b.kapali || {},
       kampanyalar: b.kampanyalar || [], not: b.not || "", _surum: b.surum || 0};
   }
   return TASLAK[oyun];
@@ -175,9 +175,9 @@ function belgeCiz(oyun) {
       tanim.param.filter((p) => p.grup === g).map((p) => alanHtml(p, t.param[p.ad], undefined, "param." + p.ad)).join("") + `</div>`;
     h += `</div>`;
   }
-  for (const [b, bas] of [["push", "Push izni"], ["puan", "Puan isteme"], ["popup", "Popup sınırları"]]) {
+  for (const [b, bas] of [["push", "Push izni"], ["puan", "Puan isteme"], ["popup", "Popup sınırları"], ["reklam", "Tanıtım filmleri (aynı film hiç tekrar etmez)"]]) {
     h += `<div class="bolum"><h3 style="margin-top:0">${bas}</h3><div class="izgara">` +
-      V.sema.ortak[b].map((p) => alanHtml(p, t[b][p.ad], ortakMi ? undefined : ortakDeger(b, p.ad), b + "." + p.ad)).join("") + `</div></div>`;
+      (V.sema.ortak[b] || []).map((p) => alanHtml(p, t[b][p.ad], ortakMi ? undefined : ortakDeger(b, p.ad), b + "." + p.ad)).join("") + `</div></div>`;
   }
   if (!ortakMi) {
     h += `<div class="bolum"><h3 style="margin-top:0">Bu oyunda acil kapatma</h3><div class="kutu-satir">` +
@@ -227,7 +227,7 @@ function kampanyaTablo(liste, oyun) {
 }
 async function belgeKaydet(oyun) {
   const t = belgeTaslak(oyun);
-  const veri = {param: t.param, push: t.push, puan: t.puan, popup: t.popup, kapali: t.kapali, kampanyalar: t.kampanyalar};
+  const veri = {param: t.param, push: t.push, puan: t.puan, popup: t.popup, reklam: t.reklam || {}, kapali: t.kapali, kampanyalar: t.kampanyalar};
   if (oyun === "ortak") delete veri.param;
   if (t.not) veri.not = t.not;
   const h = $("belgeHata"); if (h) h.innerHTML = "";
