@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mendebur Kontrol</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4562b'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="giris" class="giris gizli">
+  <div class="giris-kart">
+    <div class="logo">M</div>
+    <h1>Mendebur Kontrol</h1>
+    <p class="soluk">Oyunların uzak ayarları, popup ve push kampanyaları.</p>
+    <form id="girisForm">
+      <label>E-posta<input id="girisEposta" type="email" required autocomplete="email" placeholder="ad@ornek.com"></label>
+      <button class="ana" type="submit">Giriş bağlantısı gönder</button>
+    </form>
+    <p id="girisDurum" class="durum"></p>
+  </div>
+</div>
+
+<div id="uygulama" class="gizli">
+  <header class="ust">
+    <div class="marka"><span class="logo kucuk">M</span> Mendebur Kontrol</div>
+    <div class="kullanici"><span id="kullaniciAd"></span> <span id="kullaniciRol" class="rozet"></span>
+      <button id="yenile" class="ince" title="Verileri yenile">Yenile</button>
+      <button id="cikis" class="ince">Çıkış</button></div>
+  </header>
+  <div class="govde">
+    <nav id="menu" class="menu"></nav>
+    <main id="icerik" class="icerik"></main>
+  </div>
+</div>
+
+<div id="pencere" class="pencere gizli"><div class="pencere-kart"><div id="pencereIc"></div></div></div>
+<div id="bildirim" class="bildirim gizli"></div>
+
+<script type="module" src="panel.js"></script>
+</body>
+</html>

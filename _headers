@@ -1,3 +1,7 @@
 /oyun/*
   Access-Control-Allow-Origin: *
   Cache-Control: no-cache
+/control/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+  Referrer-Policy: same-origin

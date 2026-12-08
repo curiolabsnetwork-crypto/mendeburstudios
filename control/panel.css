@@ -1,0 +1,69 @@
+:root{--zemin:#f6f1ea;--kart:#fffdf9;--cizgi:#e3d8c8;--yazi:#2b2118;--soluk:#7a6a58;--vurgu:#c4562b;--vurgu2:#8a4a23;--yesil:#2f8a4a;--kirmizi:#b3361f;--sari:#b88a12}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--zemin);color:var(--yazi);font-size:14px}
+.gizli{display:none!important}
+button{font:inherit;cursor:pointer;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);padding:7px 12px;border-radius:8px}
+button:hover{border-color:var(--vurgu)}
+button.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;font-weight:600}
+button.ana:hover{background:var(--vurgu2)}
+button.tehlike{color:var(--kirmizi);border-color:#e8b7a9}
+button.ince{padding:4px 10px;font-size:13px}
+button:disabled{opacity:.5;cursor:default}
+input::placeholder,textarea::placeholder{color:#b9ab99}
+input,select,textarea{font:inherit;border:1px solid var(--cizgi);border-radius:7px;padding:6px 8px;background:#fff;color:var(--yazi);width:100%}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:90px}
+input[type=checkbox]{width:auto}
+label{display:block;font-size:12.5px;color:var(--soluk);margin:6px 0}
+label>input,label>select,label>textarea{margin-top:3px;color:var(--yazi);font-size:14px}
+.soluk{color:var(--soluk)}
+.durum{min-height:1.4em;color:var(--soluk)}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--vurgu);color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.logo.kucuk{width:28px;height:28px;font-size:16px;border-radius:7px;margin:0;display:inline-flex}
+.giris{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.giris-kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:30px;width:100%;max-width:380px;text-align:center}
+.giris-kart h1{margin:0 0 4px;font-size:22px}
+.giris-kart form{text-align:left;margin-top:16px}
+.giris-kart button{width:100%;margin-top:8px}
+.ust{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:var(--kart);border-bottom:1px solid var(--cizgi);position:sticky;top:0;z-index:5}
+.marka{display:flex;gap:8px;align-items:center;font-weight:700}
+.kullanici{display:flex;gap:8px;align-items:center;font-size:13px}
+.rozet{font-size:11px;padding:2px 7px;border-radius:20px;background:#f0e4d4;color:var(--vurgu2)}
+.rozet.yesil{background:#dcefe1;color:var(--yesil)}.rozet.kirmizi{background:#f6dcd5;color:var(--kirmizi)}.rozet.sari{background:#f5ecc9;color:var(--sari)}
+.govde{display:flex;min-height:calc(100vh - 51px)}
+.menu{width:220px;flex:none;border-right:1px solid var(--cizgi);padding:12px 8px;background:#fbf7f1}
+.menu a{display:block;padding:7px 10px;border-radius:7px;color:var(--yazi);text-decoration:none;margin:1px 0}
+.menu a.secili{background:var(--vurgu);color:#fff}
+.menu a:hover:not(.secili){background:#f0e4d4}
+.menu .baslik{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soluk);margin:12px 10px 4px}
+.icerik{flex:1;padding:20px 26px;max-width:1100px}
+h2{margin:0 0 4px;font-size:21px}h3{margin:22px 0 8px;font-size:16px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px}
+.kart h4{margin:0 0 6px;font-size:15px}
+.kart .satir{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soluk);margin:2px 0}
+.bolum{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px 16px;margin-top:14px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}
+.param .ust-satir{display:flex;justify-content:space-between;gap:6px}
+.param .bilgi{font-size:11.5px;color:var(--soluk)}
+.param.degisik input,.param.degisik select{border-color:var(--vurgu);background:#fff6ef}
+.eylemler{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{color:var(--soluk);font-weight:600;font-size:12px}
+.pencere{position:fixed;inset:0;background:rgba(43,33,24,.45);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto;z-index:20}
+.pencere-kart{background:var(--kart);border-radius:14px;padding:20px;width:100%;max-width:880px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.onizleme{background:#1c1006;border-radius:20px;padding:22px 18px;text-align:center;color:#ffe082;border:3px solid #6e4a22;max-width:320px;margin:8px auto}
+.onizleme .ik{font-size:38px}.onizleme .b{font-weight:800;font-size:18px;margin:6px 0}.onizleme .g{color:rgba(255,244,222,.85);font-size:13px;line-height:1.45}
+.onizleme .e{background:linear-gradient(#33b35a,#1a7d3c);color:#fff;border-radius:12px;padding:11px;margin-top:14px;font-weight:800}
+.onizleme .h{border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:12px;padding:10px;margin-top:8px}
+.onizleme img{max-width:100px;max-height:100px;border-radius:12px}
+.hata{background:#fbe5df;color:var(--kirmizi);border-radius:8px;padding:8px 10px;font-size:13px;white-space:pre-wrap;margin-top:10px}
+.bildirim{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--yazi);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;max-width:90vw}
+.kutu-satir{display:flex;gap:12px;flex-wrap:wrap}
+.kutu-satir label{display:flex;gap:5px;align-items:center;color:var(--yazi);font-size:13.5px}
+.sekme{display:flex;gap:6px;margin-top:10px}
+.sekme button.secili{background:var(--yazi);color:#fff;border-color:var(--yazi)}
+pre{background:#fbf7f1;border:1px solid var(--cizgi);border-radius:8px;padding:10px;font-size:12px;overflow:auto;max-height:420px}
+@media(max-width:760px){.govde{flex-direction:column}.menu{width:auto;border-right:none;border-bottom:1px solid var(--cizgi);display:flex;flex-wrap:wrap;gap:2px}.menu .baslik{display:none}.iki,.uc{grid-template-columns:1fr}.icerik{padding:14px}}
