@@ -20,7 +20,7 @@ const TETIK_AD = {acilis: "Açılış", menu: "Menüye dönüş", oyun_sonu: "Oy
 const MODUL_AD = {popup: "Popup", puan: "Puan isteme", pushIzin: "Push izni sorma", pushKampanya: "Push kampanyaları"};
 
 let V = null;            // kontrolOku cevabi
-let ROTA = "genel";
+let ROTA = location.hash.slice(1) || "genel";
 let TASLAK = {};         // belge adi -> duzenlenen kopya
 
 /* ------------------------------------------------------------ bildirim, pencere */
