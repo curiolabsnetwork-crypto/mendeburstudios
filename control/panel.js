@@ -106,12 +106,23 @@ $("cikis").addEventListener("click", () => signOut(auth));
 $("yenile").addEventListener("click", () => yukle().then(() => bildir("Yenilendi")).catch((e) => bildir(e.message)));
 
 /* ------------------------------------------------------------ menu */
-function oyunlar() { return Object.entries(V.sema.oyunlar).filter(([k]) => k !== "mindsharp"); }
+function oyunlar() { return Object.entries(V.sema.oyunlar); }
+/* her oyunun ikonu (control/img/<kod>.png) ve KPI panosu (mendeburgames.com/pano/<adres>/) */
+const PANO = {mindsharp: "mindsharp", neriman: "caysaati", sobe: "sobe", alpi: "alpi", vrtigo: "vrtigo", skydodge: "skydodge", atu: "atu", duzenek: "duzenek", suru: "suru", muhtar: "muhtar"};
+// pano yayına girince buradan çıkar (mendeburgames.com CORS vermediği için tarayıcıdan denetlenemiyor; 11 Ara 2026 durumu)
+const PANO_HAZIR = {duzenek: false, suru: false, muhtar: false};
+function ikon(k, cls) { return `<img class="${cls || "o-ikon"}" src="img/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls || "o-ikon"} yedek',textContent:'${k[0].toUpperCase()}'}))">`; }
+function panoUrl(k) { return PANO[k] ? `https://mendeburgames.com/pano/${PANO[k]}/` : null; }
+function panoDugme(k, buyuk) {
+  const u = panoUrl(k), cls = buyuk ? "pano-dugme buyuk" : "pano-dugme";
+  if (!u || PANO_HAZIR[k] === false) return `<span class="${cls} pasif" title="Bu oyunun KPI panosu henüz yayında değil">📊 Pano hazırlanıyor</span>`;
+  return `<a class="${cls}" href="${u}" target="_blank" rel="noopener">📊 KPI panosu ↗</a>`;
+}
 function menuCiz() {
   const a = (r, t) => `<a href="#${r}" data-r="${r}" class="${ROTA === r ? "secili" : ""}">${esc(t)}</a>`;
   $("menu").innerHTML = a("genel", "Genel bakış") + a("ortak", "Ortak kurallar") +
-    `<div class="baslik">Oyunlar</div>` + oyunlar().map(([k, o]) => a("oyun/" + k, o.ad).replace(">" + esc(o.ad) + "<", `><img class="m-ikon" src="img/${k}.png" alt="" onerror="this.remove()">${esc(o.ad)}<`)).join("") +
-    `<div class="baslik">Kampanyalar</div>` + a("push", "Push kampanyaları") + a("mesajlar", "MindSharp mesajları") +
+    `<div class="baslik">Oyunlar ve uygulamalar</div>` + oyunlar().map(([k, o]) => a("oyun/" + k, o.ad).replace(">" + esc(o.ad) + "<", `>${ikon(k, "m-ikon")}<span>${esc(o.ad)}</span><`)).join("") +
+    `<div class="baslik">Kampanyalar</div>` + a("filmler", "🎬 Tanıtım filmleri") + a("push", "Push kampanyaları") + a("mesajlar", "MindSharp mesajları") +
     `<div class="baslik">Kayıt</div>` + a("gecmis", "Geçmiş");
 }
 window.addEventListener("hashchange", () => { if (V) goster(location.hash.slice(1) || "genel"); });
@@ -123,6 +134,7 @@ function goster(r) {
   else if (ana === "ortak") belgeCiz("ortak");
   else if (ana === "oyun" && V.sema.oyunlar[alt]) belgeCiz(alt);
   else if (ana === "push") pushCiz();
+  else if (ana === "filmler") filmlerCiz();
   else if (ana === "mesajlar") mesajlarCiz();
   else if (ana === "gecmis") gecmisCiz();
   else genelCiz();
@@ -133,7 +145,7 @@ function tarih(ms) { return ms ? new Date(ms).toLocaleString("tr-TR", {dateStyle
 function genelCiz() {
   const o = V.belgeler.ortak || {}, kap = o.kapali || {};
   const aktifPush = V.pushKampanyalar.filter((k) => k.durum === "aktif").length;
-  let h = `<h2>Genel bakış</h2><p class="soluk">Uzak ayar değişiklikleri oyunlara en geç 5 dakikada ulaşır; oyuncu yeni değeri bir sonraki bölüm/turda görür.</p>`;
+  let h = `<div class="sayfa-bas"><h2>Genel bakış</h2><a class="pano-dugme" href="https://mendeburgames.com/pano/" target="_blank" rel="noopener">📊 Tüm oyunların panosu ↗</a></div><p class="soluk">Uzak ayar değişiklikleri oyunlara en geç 5 dakikada ulaşır; oyuncu yeni değeri bir sonraki bölüm/turda görür.</p>`;
   h += `<div class="bolum"><h3 style="margin-top:0">Acil kapatma (tüm oyunlar)</h3><div class="kutu-satir">` +
     V.sema.moduller.map((m) => `<label><input type="checkbox" data-kapat="${m}" ${kap[m] ? "checked" : ""} ${yazabilir() ? "" : "disabled"}> ${MODUL_AD[m]} kapalı</label>`).join("") +
     `</div><div class="eylemler"><button class="ana" id="kapatKaydet" ${yazabilir() ? "" : "disabled"}>Kaydet</button><span class="soluk">Aktif push kampanyası: ${aktifPush}</span></div></div>`;
@@ -141,13 +153,12 @@ function genelCiz() {
     const b = V.belgeler[k] || {}, kampSay = (b.kampanyalar || []).filter((x) => !x.kapali).length +
       (o.kampanyalar || []).filter((x) => !x.kapali && ((x.hedef || {}).oyunlar || []).includes(k)).length;
     const deg = Object.keys(b.param || {}).length;
-    return `<div class="kart"><h4><a href="#oyun/${k}">${esc(t.ad)}</a></h4>
-      <div class="satir"><span>Kod</span><span>${k}${t.cocuk ? " · çocuk" : ""}</span></div>
-      <div class="satir"><span>Motor</span><span>${t.motor}</span></div>
+    return `<div class="kart oyun-kart"><a class="kart-bas" href="#oyun/${k}">${ikon(k)}<span><b>${esc(t.ad)}</b><small>${k}${t.cocuk ? " · çocuk" : ""} · ${t.motor}</small></span></a>
       <div class="satir"><span>Belge sürümü</span><span>${b.surum || "yok"}</span></div>
       <div class="satir"><span>Değiştirilmiş parametre</span><span>${deg} / ${t.param.length}</span></div>
       <div class="satir"><span>Aktif popup</span><span>${kampSay}</span></div>
-      <div class="satir"><span>Son değişiklik</span><span>${tarih(b.guncelMs)}</span></div></div>`;
+      <div class="satir"><span>Son değişiklik</span><span>${tarih(b.guncelMs)}</span></div>
+      <div class="kart-alt"><a class="ayar-dugme" href="#oyun/${k}">⚙️ Ayarlar</a>${panoDugme(k)}</div></div>`;
   }).join("") + `</div>`;
   $("icerik").innerHTML = h;
   const kb = $("kapatKaydet");
@@ -192,7 +203,7 @@ function alanHtml(t, deger, kalitim, yol) {
 }
 function belgeCiz(oyun) {
   const ortakMi = oyun === "ortak", tanim = ortakMi ? null : V.sema.oyunlar[oyun], t = belgeTaslak(oyun);
-  let h = `<h2>${ortakMi ? "Ortak kurallar" : esc(tanim.ad)}</h2><p class="soluk">${ortakMi
+  let h = `${ortakMi ? "<h2>Ortak kurallar</h2>" : `<div class="sayfa-bas oyun-bas">${ikon(oyun, "o-ikon buyuk")}<h2>${esc(tanim.ad)}</h2>${panoDugme(oyun, true)}${oyun === "mindsharp" ? `<a class="ayar-dugme" href="#mesajlar">💬 MindSharp mesajları</a>` : ""}</div>`}<p class="soluk">${ortakMi
     ? "Tüm oyunlara geçerli varsayılanlar ve stüdyo geneli duyurular. Oyun sayfasında doldurulan alan bunu ezer."
     : `Kod <b>${oyun}</b> · ${tanim.motor}${tanim.cocuk ? " · çocuk oyunu: mağaza yönlendiren popup bu oyuna gitmez" : ""}. Boş alan = koddaki/ortak değer.`}</p>`;
   if (!ortakMi) {
@@ -205,7 +216,8 @@ function belgeCiz(oyun) {
   }
   for (const [b, bas] of [["push", "Push izni"], ["puan", "Puan isteme"], ["popup", "Popup sınırları"], ["reklam", "Tanıtım filmleri (aynı film hiç tekrar etmez)"]]) {
     h += `<div class="bolum"><h3 style="margin-top:0">${bas}</h3><div class="izgara">` +
-      (V.sema.ortak[b] || []).map((p) => alanHtml(p, t[b][p.ad], ortakMi ? undefined : ortakDeger(b, p.ad), b + "." + p.ad)).join("") + `</div></div>`;
+      (V.sema.ortak[b] || []).filter((p) => p.tur !== "filmler").map((p) => alanHtml(p, t[b][p.ad], ortakMi ? undefined : ortakDeger(b, p.ad), b + "." + p.ad)).join("") + `</div>` +
+      (b === "reklam" ? `<p style="margin:8px 0 0"><a class="ayar-dugme" href="#filmler">🎬 Filmleri gör ve tek tek aç/kapat</a></p>` : "") + `</div>`;
   }
   if (!ortakMi) {
     h += `<div class="bolum"><h3 style="margin-top:0">Bu oyunda acil kapatma</h3><div class="kutu-satir">` +
@@ -465,6 +477,71 @@ function gecmisCiz() {
   document.querySelectorAll("[data-geri]").forEach((b) => b.onclick = async () => {
     if (!confirm("Bu değişiklikten önceki hale dönülsün mü?")) return;
     try { const r = await cagir("kontrolYaz", {islem: "geriAl", id: b.dataset.geri}); bildir(`Geri alındı (sürüm ${r.surum})`); await yukle(); } catch (e) { bildir(e.message, 6); }
+  });
+}
+
+/* ------------------------------------------------------------ tanitim filmleri (MRM katalogu) */
+const KATALOG_URL = "https://mindsharp.co/capraz/katalog.json";
+let KATALOG = null;
+const FILM_GOSTEREN = () => oyunlar().filter(([k]) => k !== "mindsharp");   // MindSharp'a reklam alanı konmaz
+function kapaliListe(belge) { const t = belgeTaslak(belge); t.reklam = t.reklam || {}; return (t.reklam.kapaliFilmler = t.reklam.kapaliFilmler || []); }
+async function filmlerCiz() {
+  $("icerik").innerHTML = "<p class='soluk'>Filmler yükleniyor…</p>";
+  try { if (!KATALOG) KATALOG = await (await fetch(KATALOG_URL, {cache: "no-cache"})).json(); }
+  catch (e) { $("icerik").innerHTML = `<h2>Tanıtım filmleri</h2><div class="hata">Katalog okunamadı: ${esc(e.message)}</div>`; return; }
+  const yaz = yazabilir(), ortakKapali = kapaliListe("ortak"), gosterenler = FILM_GOSTEREN();
+  const kap = Number(((TASLAK.ortak || {}).reklam || {}).kisiBasiEnFazla ?? ortakDeger("reklam", "kisiBasiEnFazla"));
+  const diziler = (KATALOG.oyunlar || []).filter((o) => (o.dizi || []).length);
+  const toplam = diziler.reduce((s, o) => s + o.dizi.length, 0);
+  let h = `<div class="sayfa-bas"><h2>🎬 Tanıtım filmleri</h2></div>
+    <p class="soluk">Kural: aynı film bir kişiye <b>hiçbir zaman iki kez</b> gösterilmez; bütün filmler bitince o kişiye reklam çıkmaz. Burada her filmi izleyebilir, her yerde ya da oyun oyun kapatabilirsin. Değişiklik oyunlara 5 dakikada ulaşır.</p>
+    <div class="bolum film-ust"><div><b>${toplam}</b> film · <b>${diziler.length}</b> dizi yayında</div>
+      <label class="film-sinir">Kişi başı en çok (ömür boyu, tüm oyunlar)<input id="fKisi" type="number" min="0" max="100" value="${kap}" ${yaz ? "" : "disabled"}></label>
+      <span class="soluk" style="font-size:13px">0 = yalnız film sayısı sınırlar. Oyuna özel sınır o oyunun sayfasında.</span>
+      <button class="ana" id="fKaydet" ${yaz ? "" : "disabled"}>Kaydet</button></div>`;
+  if (!diziler.length) h += `<p class="soluk">Katalogda yayında film yok.</p>`;
+  for (const o of diziler) {
+    h += `<div class="bolum"><div class="dizi-bas">${ikon(o.id, "o-ikon")}<div><b>${esc(o.ad)}</b><small>${esc(o.diziAdi || "Dizi")} · ${o.dizi.length} film</small></div></div><div class="filmler">`;
+    for (const b of o.dizi) {
+      const her = ortakKapali.includes(b.kreatif);
+      h += `<div class="film ${her ? "kapali" : ""}" data-film="${esc(b.kreatif)}">
+        <video src="${esc((KATALOG.videoTaban || "") + b.video)}#t=1.5" preload="metadata" controls playsinline muted></video>
+        <div class="film-ic"><div class="film-ad"><b>${b.bolum}. bölüm</b><code>${esc(b.kreatif)}</code></div>
+        <label class="anahtar"><input type="checkbox" data-her="${esc(b.kreatif)}" ${her ? "" : "checked"} ${yaz ? "" : "disabled"}><span></span>${her ? "Hiçbir yerde gösterilmiyor" : "Gösteriliyor"}</label>
+        <div class="film-oyunlar" title="Dokun: bu oyunda göster / gösterme">` +
+        gosterenler.filter(([k]) => k !== o.id).map(([k, t]) => {
+          const kapali = kapaliListe(k).includes(b.kreatif);
+          return `<button class="film-oyun ${kapali ? "yok" : ""}" data-fo="${k}" data-fk="${esc(b.kreatif)}" title="${esc(t.ad)}: ${kapali ? "gösterilmiyor" : "gösteriliyor"}" ${yaz && !her ? "" : "disabled"}>${ikon(k, "fo-ikon")}</button>`;
+        }).join("") + `</div></div></div>`;
+    }
+    h += `</div></div>`;
+  }
+  $("icerik").innerHTML = h;
+  const degisti = new Set();
+  document.querySelectorAll("[data-her]").forEach((c) => c.onchange = () => {
+    const l = kapaliListe("ortak"), k = c.dataset.her, i = l.indexOf(k);
+    if (c.checked && i >= 0) l.splice(i, 1); if (!c.checked && i < 0) l.push(k);
+    degisti.add("ortak"); const kart = c.closest(".film"); kart.classList.toggle("kapali", !c.checked);
+    c.parentElement.lastChild.textContent = c.checked ? "Gösteriliyor" : "Hiçbir yerde gösterilmiyor";
+    kart.querySelectorAll("[data-fo]").forEach((x) => x.disabled = !c.checked);
+  });
+  document.querySelectorAll("[data-fo]").forEach((x) => x.onclick = () => {
+    const l = kapaliListe(x.dataset.fo), k = x.dataset.fk, i = l.indexOf(k);
+    if (i >= 0) l.splice(i, 1); else l.push(k);
+    x.classList.toggle("yok", i < 0); degisti.add(x.dataset.fo);
+  });
+  $("fKisi") && ($("fKisi").onchange = () => { const v = Number($("fKisi").value); belgeTaslak("ortak").reklam.kisiBasiEnFazla = v; degisti.add("ortak"); });
+  $("fKaydet") && ($("fKaydet").onclick = async () => {
+    if (!degisti.size) { bildir("Değişiklik yok"); return; }
+    $("fKaydet").disabled = true;
+    try {
+      for (const b of degisti) {
+        const t = belgeTaslak(b), veri = {param: t.param, push: t.push, puan: t.puan, popup: t.popup, reklam: t.reklam || {}, kapali: t.kapali, kampanyalar: t.kampanyalar};
+        if (b === "ortak") delete veri.param; if (t.not) veri.not = t.not;
+        await cagir("kontrolYaz", {islem: "kaydet", belge: "uzak_" + b, veri, beklenenSurum: t._surum || 0});
+      }
+      bildir(`Kaydedildi (${degisti.size} belge). Oyunlara 5 dakika içinde ulaşır.`, 5); await yukle();
+    } catch (e) { bildir(e.durum === 409 ? "Başka biri aynı anda değiştirdi. Yenile'ye basıp tekrar dene." : e.message, 7); $("fKaydet").disabled = false; }
   });
 }
 

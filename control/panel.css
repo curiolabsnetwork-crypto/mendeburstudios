@@ -120,3 +120,56 @@ pre{background:#fbf7f1;border:1px solid var(--cizgi);border-radius:8px;padding:1
 h1,h2,h3,.marka{font-family:Fredoka,Nunito,sans-serif}
 .marka img{width:34px;height:34px;border-radius:10px}
 .menu a .m-ikon{width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:8px;box-shadow:0 1px 3px rgba(61,34,16,.25)}
+
+/* oyun kimliği: her oyun ikonu + KPI panosu bağlantısıyla aynı formatta */
+.o-ikon{width:44px;height:44px;border-radius:12px;flex:none;object-fit:cover;box-shadow:0 2px 6px -2px rgba(61,34,16,.35)}
+.o-ikon.buyuk{width:56px;height:56px;border-radius:15px}
+.o-ikon.yedek,.m-ikon.yedek{display:inline-grid;place-items:center;background:#f08a24;color:#fff;font:700 18px Fredoka,sans-serif}
+.menu a{display:flex;align-items:center;gap:0}
+.menu a .m-ikon{width:24px;height:24px;border-radius:7px;margin-right:10px;flex:none;vertical-align:middle}
+.oyun-kart{display:flex;flex-direction:column;border-radius:16px;padding:16px;transition:box-shadow .2s,transform .2s}
+.oyun-kart:hover{box-shadow:0 10px 24px -14px rgba(61,34,16,.4);transform:translateY(-2px)}
+.kart-bas{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--yazi);margin-bottom:10px}
+.kart-bas b{display:block;font:600 17px Fredoka,Nunito,sans-serif;line-height:1.2}
+.kart-bas small{display:block;color:var(--soluk);font-size:12.5px;margin-top:2px}
+.kart-alt{display:flex;gap:8px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.ayar-dugme,.pano-dugme{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12.5px;text-decoration:none;white-space:nowrap}
+.ayar-dugme{background:#fff6e6;border:1.5px solid var(--cizgi);color:#6b3f22}
+.ayar-dugme:hover{border-color:var(--vurgu)}
+.pano-dugme{background:var(--vurgu);color:#fff;border:1.5px solid var(--vurgu)}
+.pano-dugme:hover{background:var(--vurgu2);border-color:var(--vurgu2)}
+.pano-dugme.pasif{background:#f4ece0;color:#a08a74;border-color:#f4ece0;cursor:default}
+.pano-dugme.buyuk{font-size:14px;padding:9px 16px}
+.sayfa-bas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.sayfa-bas h2{margin:0}
+.sayfa-bas .pano-dugme:first-of-type{margin-left:auto}
+.oyun-bas .pano-dugme{margin-left:auto}
+
+/* tanıtım filmleri */
+.film-ust{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.film-sinir{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;color:var(--yazi)}
+.film-sinir input{width:80px;margin:0}
+.dizi-bas{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dizi-bas b{display:block;font:600 18px Fredoka,Nunito,sans-serif}
+.dizi-bas small{color:var(--soluk)}
+.filmler{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.film{background:#fff;border:1.5px solid var(--cizgi);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .2s,border-color .2s}
+.film video{width:100%;aspect-ratio:9/16;max-height:300px;background:#1a0e05;object-fit:contain;display:block}
+.film.kapali{opacity:.55;border-style:dashed}
+.film-ic{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.film-ad b{font:600 15px Fredoka,Nunito,sans-serif;display:block}
+.film-ad code{font-size:11px;color:var(--soluk);word-break:break-all}
+.anahtar{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:700;color:var(--yazi);cursor:pointer}
+.anahtar input{position:absolute;opacity:0;width:0;height:0}
+.anahtar span{width:38px;height:22px;border-radius:999px;background:#e5d6c0;position:relative;flex:none;transition:background .2s}
+.anahtar span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.anahtar input:checked+span{background:#4f8f2b}
+.anahtar input:checked+span::after{left:19px}
+.film-oyunlar{display:flex;flex-wrap:wrap;gap:6px}
+.film-oyun{padding:0;border:2px solid #4f8f2b;border-radius:10px;background:none;line-height:0;position:relative}
+.film-oyun .fo-ikon{width:28px;height:28px;border-radius:8px;display:block}
+.film-oyun .fo-ikon.yedek{display:grid;place-items:center;font-size:13px;line-height:28px}
+.film-oyun.yok{border-color:#d9c6ad}
+.film-oyun.yok .fo-ikon{filter:grayscale(1);opacity:.4}
+.film-oyun.yok::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:#c2410c;transform:rotate(-35deg)}
+.film-oyun:disabled{cursor:default}
