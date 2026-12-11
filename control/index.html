@@ -5,21 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Mendebur Kontrol</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4562b'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a0e05'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23e8a842' font-family='Georgia' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Crimson+Pro:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
 <div id="giris" class="giris gizli">
-  <div class="giris-kart">
-    <div class="logo">M</div>
-    <h1>Mendebur Kontrol</h1>
-    <p class="soluk">Oyunların uzak ayarları, popup ve push kampanyaları.</p>
-    <form id="girisForm">
-      <label>E-posta<input id="girisEposta" type="email" required autocomplete="email" placeholder="ad@ornek.com"></label>
-      <button class="ana" type="submit">Giriş bağlantısı gönder</button>
+  <div class="g-isik" aria-hidden="true"></div>
+  <main class="g-kart">
+    <div class="g-muhur" aria-hidden="true"><span>M</span></div>
+    <span class="g-ust" lang="en">Mendebur Studios</span>
+    <h1 class="g-baslik">Kontrol Odası</h1>
+    <p class="g-alt">Oyunların ayarları, duyuruları ve bildirimleri tek yerde.</p>
+
+    <form id="girisForm" class="g-form" novalidate>
+      <label class="g-etiket" for="girisEposta">E-posta adresin</label>
+      <div class="g-alan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <input id="girisEposta" type="email" required autocomplete="email" inputmode="email" placeholder="ad@ornek.com">
+      </div>
+      <button id="girisDugme" class="g-dugme" type="submit"><span>Giriş bağlantısı gönder</span></button>
+      <p class="g-not">Şifre yok. Adresine tek kullanımlık bir giriş bağlantısı göndeririz.</p>
     </form>
-    <p id="girisDurum" class="durum"></p>
-  </div>
+
+    <section id="girisGonderildi" class="g-gonderildi gizli" aria-live="polite">
+      <div class="g-zarf" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 19 22 17 22-17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>E-postanı kontrol et</h2>
+      <p>Giriş bağlantısını <b id="girisGidenAdres"></b> adresine gönderdik. Bağlantıyı <b>bu cihazda</b> aç; panel kendiliğinden açılır.</p>
+      <p class="g-not">Birkaç dakikada gelmezse gereksiz (spam) klasörüne bak.</p>
+      <div class="g-satir">
+        <button id="girisTekrar" class="g-ince" type="button">Yeniden gönder</button>
+        <button id="girisDegistir" class="g-ince" type="button">Başka adres</button>
+      </div>
+    </section>
+
+    <p id="girisDurum" class="g-durum" role="status"></p>
+  </main>
+  <footer class="g-alt-bilgi">Yalnız yetkili ekip içindir · mendeburstudios.com</footer>
 </div>
 
 <div id="uygulama" class="gizli">

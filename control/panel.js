@@ -51,9 +51,16 @@ const yazabilir = () => V && V.rol === "yonetici";
 async function girisAkisi() {
   if (DEMO) { $("uygulama").classList.remove("gizli"); await yukle(); return; }
   if (isSignInWithEmailLink(auth, location.href)) {
-    let e = localStorage.getItem("mk_eposta") || prompt("Giriş bağlantısını istediğin e-postayı yaz:");
-    try { await signInWithEmailLink(auth, e, location.href); localStorage.removeItem("mk_eposta"); history.replaceState(null, "", location.pathname); }
-    catch (err) { $("girisDurum").textContent = "Bağlantı geçersiz ya da süresi dolmuş. Yeniden iste."; }
+    const e = localStorage.getItem("mk_eposta");
+    if (e) {
+      try { await signInWithEmailLink(auth, e, location.href); localStorage.removeItem("mk_eposta"); history.replaceState(null, "", location.pathname); }
+      catch (err) { history.replaceState(null, "", location.pathname); girisDurum("Bağlantı geçersiz ya da süresi dolmuş. Yeni bir bağlantı iste."); }
+    } else {
+      // bağlantı başka cihazda/tarayıcıda açıldı: adresi sayfada iste (prompt yok)
+      linkBekliyor = location.href;
+      $("girisDugme").querySelector("span").textContent = "Girişi onayla";
+      girisDurum("Bağlantıyı onaylamak için aynı e-posta adresini yaz.", true);
+    }
   }
   onAuthStateChanged(auth, async (u) => {
     if (!u) { $("uygulama").classList.add("gizli"); $("giris").classList.remove("gizli"); return; }
@@ -65,15 +72,36 @@ async function girisAkisi() {
     }
   });
 }
-$("girisForm").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const e = $("girisEposta").value.trim();
+let linkBekliyor = null;
+function girisDurum(m, bilgi) { const d = $("girisDurum"); d.textContent = m || ""; d.style.color = bilgi ? "rgba(242,232,213,.75)" : ""; }
+const GIRIS_HATA = {"auth/invalid-email": "Bu e-posta adresi geçerli görünmüyor.", "auth/too-many-requests": "Çok sık denendi. Birkaç dakika sonra tekrar dene.",
+  "auth/network-request-failed": "İnternet bağlantısı yok gibi görünüyor.", "auth/quota-exceeded": "Bugünlük gönderim sınırı doldu. Yarın tekrar dene."};
+async function baglantiGonder(e) {
+  const b = $("girisDugme"); b.disabled = true; b.classList.add("yukleniyor"); girisDurum("");
   try {
     await sendSignInLinkToEmail(auth, e, {url: location.origin + location.pathname, handleCodeInApp: true});
     localStorage.setItem("mk_eposta", e);
-    $("girisDurum").textContent = "Bağlantı gönderildi. E-postandaki bağlantıya bu cihazda dokun.";
-  } catch (err) { $("girisDurum").textContent = "Gönderilemedi: " + (err.code || err.message); }
+    $("girisGidenAdres").textContent = e;
+    $("girisForm").classList.add("gizli"); $("girisGonderildi").classList.remove("gizli");
+    const t = $("girisTekrar"); t.disabled = true; let k = 30; t.textContent = `Yeniden gönder (${k})`;
+    const iv = setInterval(() => { k--; if (k <= 0) { clearInterval(iv); t.disabled = false; t.textContent = "Yeniden gönder"; } else t.textContent = `Yeniden gönder (${k})`; }, 1000);
+  } catch (err) { girisDurum(GIRIS_HATA[err.code] || "Gönderilemedi. Biraz sonra tekrar dene."); }
+  finally { b.disabled = false; b.classList.remove("yukleniyor"); }
+}
+$("girisForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const e = $("girisEposta").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { girisDurum("Geçerli bir e-posta adresi yaz."); $("girisEposta").focus(); return; }
+  if (linkBekliyor) {
+    try { await signInWithEmailLink(auth, e, linkBekliyor); linkBekliyor = null; history.replaceState(null, "", location.pathname); }
+    catch (err) { linkBekliyor = null; history.replaceState(null, "", location.pathname); $("girisDugme").querySelector("span").textContent = "Giriş bağlantısı gönder";
+      girisDurum("Bağlantı geçersiz ya da süresi dolmuş. Yeni bir bağlantı iste."); }
+    return;
+  }
+  baglantiGonder(e);
 });
+$("girisTekrar").addEventListener("click", () => { const e = localStorage.getItem("mk_eposta"); if (e) baglantiGonder(e); });
+$("girisDegistir").addEventListener("click", () => { $("girisGonderildi").classList.add("gizli"); $("girisForm").classList.remove("gizli"); girisDurum(""); $("girisEposta").focus(); });
 $("cikis").addEventListener("click", () => signOut(auth));
 $("yenile").addEventListener("click", () => yukle().then(() => bildir("Yenilendi")).catch((e) => bildir(e.message)));
 
