@@ -1,6 +1,6 @@
-:root{--zemin:#f6f1ea;--kart:#fffdf9;--cizgi:#e3d8c8;--yazi:#2b2118;--soluk:#7a6a58;--vurgu:#c4562b;--vurgu2:#8a4a23;--yesil:#2f8a4a;--kirmizi:#b3361f;--sari:#b88a12}
+:root{--zemin:#fff6e6;--kart:#fff;--cizgi:#f0e0c6;--yazi:#2b1a0d;--soluk:#7a6250;--vurgu:#f08a24;--vurgu2:#c96a10;--yesil:#2f8a4a;--kirmizi:#b3361f;--sari:#b88a12}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--zemin);color:var(--yazi);font-size:14px}
+body{margin:0;font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--zemin);color:var(--yazi);font-size:14px}
 .gizli{display:none!important}
 button{font:inherit;cursor:pointer;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);padding:7px 12px;border-radius:8px}
 button:hover{border-color:var(--vurgu)}
@@ -19,57 +19,58 @@ label>input,label>select,label>textarea{margin-top:3px;color:var(--yazi);font-si
 .durum{min-height:1.4em;color:var(--soluk)}
 .logo{width:56px;height:56px;border-radius:14px;background:var(--vurgu);color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .logo.kucuk{width:28px;height:28px;font-size:16px;border-radius:7px;margin:0;display:inline-flex}
-/* ---------- giriş: mendeburstudios.com ana sitesiyle aynı dil (mürekkep, parşömen, kehribar) ---------- */
-.giris{--ink:#1a0e05;--ink2:#241608;--parsomen:#f2e8d5;--kehribar:#e8a842;--sicak:#c8924a;--cizgi-k:rgba(200,146,74,.28);--soluk-k:rgba(242,232,213,.62);
-  position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-  padding:clamp(24px,6vw,64px) 20px;background:radial-gradient(120% 80% at 50% 0%,#2a1a0b 0%,var(--ink) 60%);color:var(--parsomen);
-  font-family:'Crimson Pro',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.55;overflow:hidden}
-.giris::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.g-isik{position:absolute;width:520px;height:520px;top:-180px;left:50%;transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(circle,rgba(232,168,66,.16),transparent 65%);pointer-events:none}
-.g-kart{position:relative;z-index:1;width:100%;max-width:420px;text-align:center;padding:44px clamp(24px,6vw,44px) 34px;
-  background:linear-gradient(180deg,rgba(255,240,215,.045),rgba(255,240,215,.015));border:1px solid var(--cizgi-k);border-radius:22px;
-  box-shadow:0 30px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,235,200,.06);backdrop-filter:blur(6px);animation:g-gel .6s ease-out both}
-@keyframes g-gel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.g-muhur{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid rgba(232,168,66,.55);box-shadow:0 0 0 6px rgba(232,168,66,.07),0 0 30px rgba(232,168,66,.15)}
-.g-muhur span{font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:600;color:var(--kehribar);line-height:1;transform:translateY(-1px)}
-.g-ust{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--sicak);font-weight:600;margin-bottom:6px}
-.g-baslik{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(30px,7vw,38px);letter-spacing:.01em;color:var(--parsomen)}
-.g-alt{margin:8px auto 0;max-width:30ch;color:var(--soluk-k);font-weight:300}
-.g-form{text-align:left;margin-top:30px}
-.giris .g-etiket{display:block;margin:0 0 8px;font-size:13px;letter-spacing:.06em;color:var(--soluk-k)}
-.g-alan{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--cizgi-k);border-radius:12px;background:rgba(10,5,1,.45);transition:border-color .2s,box-shadow .2s}
-.g-alan:focus-within{border-color:var(--kehribar);box-shadow:0 0 0 3px rgba(232,168,66,.18)}
-.g-alan svg{width:20px;height:20px;flex:none;color:var(--sicak)}
-.giris .g-alan input{border:0;background:transparent;color:var(--parsomen);padding:14px 0;font-family:'Crimson Pro',Georgia,serif;font-size:18px;outline:none;width:100%}
-.giris .g-alan input::placeholder{color:rgba(242,232,213,.32)}
-.giris .g-alan input:-webkit-autofill{-webkit-text-fill-color:var(--parsomen);-webkit-box-shadow:0 0 0 40px #1f1308 inset;caret-color:var(--parsomen)}
-.g-dugme{width:100%;margin-top:14px;padding:14px 18px;border:0;border-radius:12px;cursor:pointer;
-  background:linear-gradient(180deg,#f0b552,#d8922f);color:#1a0e05;font-family:'Crimson Pro',Georgia,serif;font-size:18px;font-weight:600;letter-spacing:.02em;
-  box-shadow:0 10px 24px -10px rgba(232,168,66,.6),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,filter .2s,box-shadow .2s}
-.g-dugme:hover{filter:brightness(1.06);box-shadow:0 14px 28px -10px rgba(232,168,66,.7),inset 0 1px 0 rgba(255,255,255,.35);border:0}
-.g-dugme:active{transform:translateY(1px)}
-.g-dugme:disabled{opacity:.7;cursor:default}
-.g-dugme.yukleniyor span::after{content:'';display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;
-  border:2px solid rgba(26,14,5,.35);border-top-color:#1a0e05;animation:g-don .8s linear infinite}
+/* ---------- giriş: mendeburgames.com hissi (gökyüzü → krem, turuncu, Fredoka + Nunito) ---------- */
+.giris{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  padding:clamp(28px,6vw,64px) 18px;background:linear-gradient(180deg,#bcdcef 0%,#e3eff2 42%,#fdf1dc 78%,#fff6e6 100%);overflow:hidden;
+  font:17px/1.6 Nunito,system-ui,sans-serif;color:#2b1a0d}
+.g-gok{position:absolute;inset:0;pointer-events:none}
+.g-bulut{position:absolute;background:#fff;border-radius:999px;opacity:.85;filter:blur(.3px)}
+.g-bulut::before,.g-bulut::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.g-bulut.b1{width:150px;height:44px;top:12%;left:9%}.g-bulut.b1::before{width:64px;height:64px;top:-30px;left:26px}.g-bulut.b1::after{width:48px;height:48px;top:-20px;left:78px}
+.g-bulut.b2{width:120px;height:36px;top:22%;right:10%;opacity:.7}.g-bulut.b2::before{width:52px;height:52px;top:-24px;left:20px}.g-bulut.b2::after{width:40px;height:40px;top:-16px;left:62px}
+.g-tepe{position:absolute;bottom:-60px;border-radius:50%}
+.g-tepe.t1{width:70vw;height:220px;left:-12vw;background:#9ccc65;opacity:.55}
+.g-tepe.t2{width:80vw;height:240px;right:-20vw;bottom:-90px;background:#7cb342;opacity:.45}
+.g-kart{position:relative;z-index:1;width:100%;max-width:420px;text-align:center;background:#fff;border-radius:28px;
+  padding:34px clamp(22px,6vw,38px) 28px;box-shadow:0 24px 60px -24px rgba(61,34,16,.35),0 2px 0 rgba(107,63,34,.06);animation:g-gel .5s ease-out both}
+@keyframes g-gel{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.g-logo{width:72px;height:72px;border-radius:20px;margin:0 auto 12px;display:block;box-shadow:0 8px 18px -8px rgba(240,138,36,.6)}
+.g-baslik{margin:0;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:30px;line-height:1.15;color:#3d2210}
+.g-alt{margin:6px auto 0;max-width:30ch;color:#7a6250;font-size:16px}
+.g-oyunlar{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.g-oyunlar img{width:40px;height:40px;border-radius:11px;box-shadow:0 3px 8px -3px rgba(61,34,16,.35);transition:transform .2s}
+.g-oyunlar img:hover{transform:translateY(-3px) rotate(-3deg)}
+.g-form{text-align:left;margin-top:20px}
+.giris .g-etiket{display:block;margin:0 0 6px;font-size:14px;font-weight:700;color:#6b3f22}
+.g-alan{display:flex;align-items:center;gap:10px;padding:0 14px;border:2px solid #f3e3c8;border-radius:16px;background:#fffaf1;transition:border-color .2s,box-shadow .2s}
+.g-alan:focus-within{border-color:#f08a24;box-shadow:0 0 0 4px rgba(240,138,36,.15);background:#fff}
+.g-alan svg{width:20px;height:20px;flex:none;color:#f08a24}
+.giris .g-alan input{border:0;background:transparent;color:#2b1a0d;padding:13px 0;font:600 17px Nunito,system-ui,sans-serif;outline:none;width:100%;margin:0}
+.giris .g-alan input::placeholder{color:#c4ae95;font-weight:400}
+.g-dugme{width:100%;margin-top:12px;padding:14px 18px;border:0;border-radius:999px;cursor:pointer;background:#f08a24;color:#fff;
+  font:600 18px Fredoka,Nunito,sans-serif;letter-spacing:.01em;box-shadow:0 5px 0 #c96a10,0 12px 22px -10px rgba(240,138,36,.7);transition:transform .12s,box-shadow .12s,background .2s}
+.g-dugme:hover{background:#f39633;border:0}
+.g-dugme:active{transform:translateY(3px);box-shadow:0 2px 0 #c96a10,0 6px 14px -8px rgba(240,138,36,.7)}
+.g-dugme:disabled{opacity:.75;cursor:default}
+.g-dugme.yukleniyor span::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:g-don .8s linear infinite}
 @keyframes g-don{to{transform:rotate(360deg)}}
-.g-not{margin:14px 0 0;font-size:15px;color:var(--soluk-k);font-weight:300;text-align:center}
-.g-gonderildi{margin-top:26px;animation:g-gel .45s ease-out both}
-.g-zarf{width:64px;height:64px;margin:0 auto 12px;color:var(--kehribar)}
-.g-gonderildi h2{margin:0 0 8px;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:24px;color:var(--parsomen)}
-.g-gonderildi p{margin:0;color:var(--soluk-k)}
-.g-gonderildi b{color:var(--parsomen);font-weight:600}
+.g-not{margin:14px 0 0;font-size:14px;color:#9a836e;text-align:center}
+.g-gonderildi{margin-top:22px;animation:g-gel .4s ease-out both}
+.g-rozet{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#fff1d6;color:#f08a24}
+.g-rozet svg{width:30px;height:30px}
+.g-gonderildi h2{margin:0 0 6px;font:700 22px Fredoka,Nunito,sans-serif;color:#3d2210}
+.g-gonderildi p{margin:0;color:#7a6250;font-size:16px}
+.g-gonderildi b{color:#3d2210}
 #girisGidenAdres{overflow-wrap:anywhere}
 .g-gonderildi .g-not{margin-top:10px}
-.g-satir{display:flex;gap:10px;justify-content:center;margin-top:22px}
-.g-ince{background:transparent;border:1px solid var(--cizgi-k);color:var(--parsomen);border-radius:999px;padding:8px 16px;font-family:'Crimson Pro',Georgia,serif;font-size:16px}
-.g-ince:hover{border-color:var(--kehribar);color:var(--kehribar)}
-.g-ince:disabled{opacity:.45}
-.g-durum{min-height:1.4em;margin:16px 0 0;font-size:15px;color:#f0a58a}
+.g-satir{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.g-ince{background:#fff6e6;border:2px solid #f3e3c8;color:#6b3f22;border-radius:999px;padding:8px 14px;font:700 14px Nunito,system-ui,sans-serif;white-space:nowrap}
+.g-ince:hover{border-color:#f08a24;color:#e07a14}
+.g-ince:disabled{opacity:.5}
+.g-durum{min-height:1.4em;margin:14px 0 0;font-size:15px;font-weight:600;color:#c2410c}
 .g-durum:empty{display:none}
-.g-alt-bilgi{position:relative;z-index:1;font-size:13px;letter-spacing:.08em;color:rgba(242,232,213,.38)}
+.g-alt-bilgi{position:relative;z-index:1;font:600 13px Nunito,system-ui,sans-serif;color:#4f6b2b;opacity:.8}
 @media (prefers-reduced-motion:reduce){.g-kart,.g-gonderildi{animation:none}}
 .ust{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:var(--kart);border-bottom:1px solid var(--cizgi);position:sticky;top:0;z-index:5}
 .marka{display:flex;gap:8px;align-items:center;font-weight:700}
@@ -114,3 +115,8 @@ th{color:var(--soluk);font-weight:600;font-size:12px}
 .sekme button.secili{background:var(--yazi);color:#fff;border-color:var(--yazi)}
 pre{background:#fbf7f1;border:1px solid var(--cizgi);border-radius:8px;padding:10px;font-size:12px;overflow:auto;max-height:420px}
 @media(max-width:760px){.govde{flex-direction:column}.menu{width:auto;border-right:none;border-bottom:1px solid var(--cizgi);display:flex;flex-wrap:wrap;gap:2px}.menu .baslik{display:none}.iki,.uc{grid-template-columns:1fr}.icerik{padding:14px}}
+
+/* mendeburgames görünümü: başlıklar Fredoka, menüde oyun ikonları */
+h1,h2,h3,.marka{font-family:Fredoka,Nunito,sans-serif}
+.marka img{width:34px;height:34px;border-radius:10px}
+.menu a .m-ikon{width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:8px;box-shadow:0 1px 3px rgba(61,34,16,.25)}

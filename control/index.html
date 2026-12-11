@@ -5,36 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Mendebur Kontrol</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a0e05'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23e8a842' font-family='Georgia' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/logo.png">
+<meta name="theme-color" content="#f08a24">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Crimson+Pro:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="panel.css?v=20261211b">
 </head>
 <body>
 <div id="giris" class="giris gizli">
-  <div class="g-isik" aria-hidden="true"></div>
+  <div class="g-gok" aria-hidden="true"><span class="g-bulut b1"></span><span class="g-bulut b2"></span><span class="g-tepe t1"></span><span class="g-tepe t2"></span></div>
   <main class="g-kart">
-    <div class="g-muhur" aria-hidden="true"><span>M</span></div>
-    <span class="g-ust" lang="en">Mendebur Studios</span>
-    <h1 class="g-baslik">Kontrol Odası</h1>
-    <p class="g-alt">Oyunların ayarları, duyuruları ve bildirimleri tek yerde.</p>
+    <img class="g-logo" src="img/logo.png" alt="Mendebur Games" width="72" height="72">
+    <h1 class="g-baslik">Mendebur Kontrol</h1>
+    <p class="g-alt">Bütün oyunlarının ayarları, duyuruları ve bildirimleri tek yerde.</p>
+    <div class="g-oyunlar" aria-label="Oyunlar"><img src="img/alpi.png" alt="Alpi" title="Alpi" width="44" height="44"><img src="img/neriman.png" alt="Çay Saati" title="Çay Saati" width="44" height="44"><img src="img/sobe.png" alt="Sobe" title="Sobe" width="44" height="44"><img src="img/mindsharp.png" alt="MindSharp" title="MindSharp" width="44" height="44"><img src="img/duzenek.png" alt="Düzenek" title="Düzenek" width="44" height="44"><img src="img/suru.png" alt="Kuzu" title="Kuzu" width="44" height="44"><img src="img/muhtar.png" alt="Muhtar" title="Muhtar" width="44" height="44"></div>
 
     <form id="girisForm" class="g-form" novalidate>
       <label class="g-etiket" for="girisEposta">E-posta adresin</label>
       <div class="g-alan">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <input id="girisEposta" type="email" required autocomplete="email" inputmode="email" placeholder="ad@ornek.com">
       </div>
       <button id="girisDugme" class="g-dugme" type="submit"><span>Giriş bağlantısı gönder</span></button>
-      <p class="g-not">Şifre yok. Adresine tek kullanımlık bir giriş bağlantısı göndeririz.</p>
+      <p class="g-not">Şifre yok: adresine tek dokunuşluk bir giriş bağlantısı gelir.</p>
     </form>
 
     <section id="girisGonderildi" class="g-gonderildi gizli" aria-live="polite">
-      <div class="g-zarf" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 19 22 17 22-17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      </div>
+      <div class="g-rozet" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h2>E-postanı kontrol et</h2>
-      <p>Giriş bağlantısını <b id="girisGidenAdres"></b> adresine gönderdik. Bağlantıyı <b>bu cihazda</b> aç; panel kendiliğinden açılır.</p>
+      <p><b id="girisGidenAdres"></b> adresine giriş bağlantısı gönderdik. Bağlantıya bu cihazda dokun, panel açılır.</p>
       <p class="g-not">Birkaç dakikada gelmezse gereksiz (spam) klasörüne bak.</p>
       <div class="g-satir">
         <button id="girisTekrar" class="g-ince" type="button">Yeniden gönder</button>
@@ -44,12 +43,12 @@
 
     <p id="girisDurum" class="g-durum" role="status"></p>
   </main>
-  <footer class="g-alt-bilgi">Yalnız yetkili ekip içindir · mendeburstudios.com</footer>
+  <footer class="g-alt-bilgi">Mendebur Games · yalnız yetkili ekip</footer>
 </div>
 
 <div id="uygulama" class="gizli">
   <header class="ust">
-    <div class="marka"><span class="logo kucuk">M</span> Mendebur Kontrol</div>
+    <div class="marka"><img src="img/logo.png" alt="" width="34" height="34"> Mendebur Kontrol</div>
     <div class="kullanici"><span id="kullaniciAd"></span> <span id="kullaniciRol" class="rozet"></span>
       <button id="yenile" class="ince" title="Verileri yenile">Yenile</button>
       <button id="cikis" class="ince">Çıkış</button></div>
@@ -63,6 +62,6 @@
 <div id="pencere" class="pencere gizli"><div class="pencere-kart"><div id="pencereIc"></div></div></div>
 <div id="bildirim" class="bildirim gizli"></div>
 
-<script type="module" src="panel.js"></script>
+<script type="module" src="panel.js?v=20261211b"></script>
 </body>
 </html>

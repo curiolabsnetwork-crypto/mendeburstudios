@@ -110,7 +110,7 @@ function oyunlar() { return Object.entries(V.sema.oyunlar).filter(([k]) => k !==
 function menuCiz() {
   const a = (r, t) => `<a href="#${r}" data-r="${r}" class="${ROTA === r ? "secili" : ""}">${esc(t)}</a>`;
   $("menu").innerHTML = a("genel", "Genel bakış") + a("ortak", "Ortak kurallar") +
-    `<div class="baslik">Oyunlar</div>` + oyunlar().map(([k, o]) => a("oyun/" + k, o.ad)).join("") +
+    `<div class="baslik">Oyunlar</div>` + oyunlar().map(([k, o]) => a("oyun/" + k, o.ad).replace(">" + esc(o.ad) + "<", `><img class="m-ikon" src="img/${k}.png" alt="" onerror="this.remove()">${esc(o.ad)}<`)).join("") +
     `<div class="baslik">Kampanyalar</div>` + a("push", "Push kampanyaları") + a("mesajlar", "MindSharp mesajları") +
     `<div class="baslik">Kayıt</div>` + a("gecmis", "Geçmiş");
 }
