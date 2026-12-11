@@ -43,7 +43,7 @@ async function yukle() {
   V = await cagir("kontrolOku", {islem: "hepsi"});
   $("kullaniciAd").textContent = V.email; $("kullaniciRol").textContent = V.rol === "yonetici" ? "yönetici" : "izleyici";
   TASLAK = {};
-  menuCiz(); goster(ROTA);
+  menuCiz(); goster(ROTA); panoVeriKontrol();
 }
 const yazabilir = () => V && V.rol === "yonetici";
 
@@ -107,16 +107,27 @@ $("yenile").addEventListener("click", () => yukle().then(() => bildir("Yenilendi
 
 /* ------------------------------------------------------------ menu */
 function oyunlar() { return Object.entries(V.sema.oyunlar); }
-/* her oyunun ikonu (control/img/<kod>.png) ve KPI panosu (mendeburgames.com/pano/<adres>/) */
+/* her oyunun ikonu (control/img/<kod>.png) ve KPI panosu.
+   Düğme her zaman VERİ GÖSTEREN panoyu açar: ortak ölçüm panosunda (mendeburgames.com/pano/<adres>/) veri varsa onu,
+   yoksa oyunun mevcut raporunu (RAPOR); ikisi de yoksa "Henüz veri yok". Ortak panoda veri olup olmadığı olcumPano'dan okunur. */
 const PANO = {mindsharp: "mindsharp", neriman: "caysaati", sobe: "sobe", alpi: "alpi", vrtigo: "vrtigo", skydodge: "skydodge", atu: "atu", duzenek: "duzenek", suru: "suru", muhtar: "muhtar"};
-// pano yayına girince buradan çıkar (mendeburgames.com CORS vermediği için tarayıcıdan denetlenemiyor; 11 Ara 2026 durumu)
-const PANO_HAZIR = {duzenek: false, suru: false, muhtar: false};
+const RAPOR = {mindsharp: "https://mindsharp.co/guncelskorlar/bugun/", neriman: "https://mindsharp.co/guncelskorlar/caysaati/", sobe: "https://mendeburgames.com/pano/sobe/"};
+const PANO_VERI = {};   // oyun -> true (ortak panoda veri var) / false
 function ikon(k, cls) { return `<img class="${cls || "o-ikon"}" src="img/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls || "o-ikon"} yedek',textContent:'${k[0].toUpperCase()}'}))">`; }
-function panoUrl(k) { return PANO[k] ? `https://mendeburgames.com/pano/${PANO[k]}/` : null; }
+function panoUrl(k) {
+  if (PANO_VERI[k] && PANO[k]) return `https://mendeburgames.com/pano/${PANO[k]}/`;
+  return RAPOR[k] || null;
+}
 function panoDugme(k, buyuk) {
   const u = panoUrl(k), cls = buyuk ? "pano-dugme buyuk" : "pano-dugme";
-  if (!u || PANO_HAZIR[k] === false) return `<span class="${cls} pasif" title="Bu oyunun KPI panosu henüz yayında değil">📊 Pano hazırlanıyor</span>`;
+  if (!u) return `<span class="${cls} pasif" title="Bu oyundan henüz ölçüm verisi gelmiyor; ilk veriler gelince düğme kendiliğinden açılır">📊 Henüz veri yok</span>`;
   return `<a class="${cls}" href="${u}" target="_blank" rel="noopener">📊 KPI panosu ↗</a>`;
+}
+async function panoVeriKontrol() {
+  await Promise.all(Object.keys(PANO).map(async (k) => {
+    try { const j = await (await fetch(`${FN}olcumPano?oyun=${k}`)).json(); PANO_VERI[k] = !!(j && (j.ozet || j.dun || j.kohort)); } catch (e) {}
+  }));
+  if (V && (ROTA === "genel" || ROTA.startsWith("oyun/"))) goster(ROTA);
 }
 function menuCiz() {
   const a = (r, t) => `<a href="#${r}" data-r="${r}" class="${ROTA === r ? "secili" : ""}">${esc(t)}</a>`;
@@ -145,7 +156,7 @@ function tarih(ms) { return ms ? new Date(ms).toLocaleString("tr-TR", {dateStyle
 function genelCiz() {
   const o = V.belgeler.ortak || {}, kap = o.kapali || {};
   const aktifPush = V.pushKampanyalar.filter((k) => k.durum === "aktif").length;
-  let h = `<div class="sayfa-bas"><h2>Genel bakış</h2><a class="pano-dugme" href="https://mendeburgames.com/pano/" target="_blank" rel="noopener">📊 Tüm oyunların panosu ↗</a></div><p class="soluk">Uzak ayar değişiklikleri oyunlara en geç 5 dakikada ulaşır; oyuncu yeni değeri bir sonraki bölüm/turda görür.</p>`;
+  let h = `<div class="sayfa-bas"><h2>Genel bakış</h2><a class="pano-dugme" href="https://mindsharp.co/guncelskorlar/" target="_blank" rel="noopener">📊 Tüm raporlar ↗</a></div><p class="soluk">Uzak ayar değişiklikleri oyunlara en geç 5 dakikada ulaşır; oyuncu yeni değeri bir sonraki bölüm/turda görür.</p>`;
   h += `<div class="bolum"><h3 style="margin-top:0">Acil kapatma (tüm oyunlar)</h3><div class="kutu-satir">` +
     V.sema.moduller.map((m) => `<label><input type="checkbox" data-kapat="${m}" ${kap[m] ? "checked" : ""} ${yazabilir() ? "" : "disabled"}> ${MODUL_AD[m]} kapalı</label>`).join("") +
     `</div><div class="eylemler"><button class="ana" id="kapatKaydet" ${yazabilir() ? "" : "disabled"}>Kaydet</button><span class="soluk">Aktif push kampanyası: ${aktifPush}</span></div></div>`;
