@@ -130,15 +130,24 @@ function oyunlar() { return Object.entries(V.sema.oyunlar).filter(([k]) => !GIZL
    Detay pano: ortak ölçüm panosu /dashboard/pano/<adres>/ (girişli); MindSharp ve Çay Saati kendi raporlarını kullanır. */
 const PANO = {sobe: "sobe", alpi: "alpi", vrtigo: "vrtigo", atu: "atu", duzenek: "duzenek", suru: "suru", muhtar: "muhtar", nelazim: "nelazim", tabela: "tabela"};
 const RAPOR = {mindsharp: "https://mindsharp.co/guncelskorlar/bugun/", neriman: "https://mindsharp.co/guncelskorlar/caysaati/"};
-/* mağaza durumu: basit üç grup (proje hafızası platform-durumu; değişince burayı güncelle) */
+/* mağaza durumu, App Store ve Google Play ayrı (13 Ara 2026 kontrolü: App Store lookup + Play mağaza sayfası; testler proje hafızası platform-durumu).
+   Kademe: yayin > inceleme > test (TestFlight / kapalı test / iç test) > yok. Durum değişince yalnız burayı güncelle. */
 const MAGAZA = {
-  mindsharp: ["yayin", "App Store + Google Play"], neriman: ["yayin", "App Store + Google Play"], sobe: ["yayin", "App Store; Play kapalı testte"],
-  alpi: ["test", "Play kapalı test (üretim başvurusu en erken 24 Ara)"], vrtigo: ["test", "App Store incelemesi / TestFlight"],
-  tabela: ["test", "Play kapalı test"], nelazim: ["test", "TestFlight"], duzenek: ["test", "TestFlight"], atu: ["test", "TestFlight iç test (mağaza planı yok)"],
-  suru: ["web", "Yalnız web sürümü"], muhtar: ["web", "Yalnız web sürümü"],
+  mindsharp: {ios: ["yayin", "Yayında"], play: ["yayin", "Yayında"]},
+  neriman:   {ios: ["yayin", "Yayında"], play: ["yayin", "Yayında"]},
+  sobe:      {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
+  tabela:    {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
+  alpi:      {ios: ["test", "TestFlight"], play: ["test", "Kapalı test", "Üretim başvurusu en erken 24 Ara 2026"]},
+  vrtigo:    {ios: ["test", "TestFlight", "App Store'a 5 Ara'da gönderildi, henüz yayında değil"], play: ["yok", "—"]},
+  nelazim:   {ios: ["test", "TestFlight"], play: ["yok", "—"]},
+  duzenek:   {ios: ["test", "TestFlight"], play: ["yok", "—"]},
+  atu:       {ios: ["test", "TestFlight", "Yalnız iç test; mağaza planı yok"], play: ["test", "İç test"]},
+  suru:      {ios: ["web", "Yalnız web"], play: ["web", "Yalnız web"]},
+  muhtar:    {ios: ["web", "Yalnız web"], play: ["web", "Yalnız web"]},
 };
-const MAGAZA_AD = {yayin: "Yayında", test: "Testte", web: "Yalnız web"};
-const MAGAZA_SIRA = {yayin: 0, test: 1, web: 2};
+const KADEME = {yayin: 0, inceleme: 1, test: 2, yok: 3, web: 4};
+const magazaSira = (k) => { const m = MAGAZA[k]; return m ? Math.min(KADEME[m.ios[0]], KADEME[m.play[0]]) : 3; };
+const rozet = (x) => `<span class="magaza ${x[0]}"${x[2] ? ` title="${esc(x[2])}"` : ""}>${esc(x[1])}</span>`;
 const NOT = {neriman: "açan = oynayan", sobe: "yalnız 1.1+ sürüm cihazları"};
 let OZET = null, OZET_HATA = "";
 function ikon(k, cls) { return `<img class="${cls || "o-ikon"}" src="img/${k}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls || "o-ikon"} yedek',textContent:'${k[0].toUpperCase()}'}))">`; }
@@ -188,25 +197,25 @@ function ozetTablo() {
   const gun = OZET ? OZET.gun : new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
   let ms = 0; if (OZET) Object.values(OZET.oyunlar).forEach((v) => { if (v && v.guncelMs > ms) ms = v.guncelMs; });
   const L = oyunlar().map(([k]) => k).sort((a, b) => {
-    const ma = MAGAZA_SIRA[(MAGAZA[a] || ["test"])[0]], mb = MAGAZA_SIRA[(MAGAZA[b] || ["test"])[0]];
+    const ma = magazaSira(a), mb = magazaSira(b);
     if (ma !== mb) return ma - mb;
     if (a === "mindsharp") return -1; if (b === "mindsharp") return 1;
     const x = (OZET && OZET.oyunlar[a]) || {}, y = (OZET && OZET.oyunlar[b]) || {};
     return (y.acan || 0) - (x.acan || 0) || (y.oynayan || 0) - (x.oynayan || 0);
   });
   let h = `<div class="ozet-bas"><span>Bugün · ${gun.split("-").reverse().join(".")}${ms ? " · son güncelleme " + new Date(ms).toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul"}) : ""}</span>${OZET_HATA ? `<span class="hata-kisa">${esc(OZET_HATA)}</span>` : ""}</div>`;
-  h += `<div class="ozet-kutu"><table class="ozet"><thead><tr><th class="sol">Oyun</th><th class="sol">Mağaza</th>
+  h += `<div class="ozet-kutu"><table class="ozet"><thead><tr><th class="sol">Oyun</th><th class="sol">App Store</th><th class="sol">Google Play</th>
     <th>Bugün açan<small>oyunu açan cihaz</small></th><th>Bugün oynayan<small>en az bir bölüm / tur</small></th>
     <th>İlk kez oynayan<small>bugün ilk kez gelen</small></th><th>Eski oyuncu<small>daha önce de gelmiş</small></th><th class="sol">Detay</th></tr></thead><tbody>`;
   L.forEach((k) => {
-    const t = V.sema.oyunlar[k], m = MAGAZA[k] || ["test", ""], v = OZET ? OZET.oyunlar[k] : undefined;
+    const t = V.sema.oyunlar[k], m = MAGAZA[k] || {ios: ["yok", "—"], play: ["yok", "—"]}, v = OZET ? OZET.oyunlar[k] : undefined;
     const hucre = (x) => v === undefined ? `<td class="sayi soluk">…</td>` : v === null ? `<td class="sayi soluk">–</td>` : `<td class="sayi">${sayiTr(x)}</td>`;
     h += `<tr><td class="sol"><a class="oyun-ad" href="#oyun/${k}">${ikon(k, "t-ikon")}<span><b>${esc(t.ad)}</b>${NOT[k] ? `<small>${NOT[k]}</small>` : ""}</span></a></td>
-      <td class="sol"><span class="magaza ${m[0]}" title="${esc(m[1])}">${MAGAZA_AD[m[0]]}</span></td>
+      <td class="sol">${rozet(m.ios)}</td><td class="sol">${rozet(m.play)}</td>
       ${hucre(v && v.acan)}${hucre(v && v.oynayan)}${hucre(v && v.yeni)}${hucre(v && v.eski)}
       <td class="sol dugmeler">${panoDugme(k)}<a class="ayar-dugme" href="#oyun/${k}">⚙️ Kontrol</a></td></tr>`;
   });
-  return h + `</tbody></table></div><p class="soluk kucuk">Sayılar bugünün (İstanbul saatiyle) cihaz sayısıdır; test cihazları sayılmaz, saatte bir güncellenir. “0” = ölçüm çalışıyor, bugün oyuncu yok. Mağaza rozetinin üstüne gelince ayrıntısı görünür.</p>`;
+  return h + `</tbody></table></div><p class="soluk kucuk">Sayılar bugünün (İstanbul saatiyle) cihaz sayısıdır; test cihazları sayılmaz, saatte bir güncellenir. “0” = ölçüm çalışıyor, bugün oyuncu yok. Mağaza rozetlerinin bir kısmında üstüne gelince not görünür.</p>`;
 }
 function genelCiz() {
   const o = V.belgeler.ortak || {}, kap = o.kapali || {};

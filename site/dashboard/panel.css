@@ -197,7 +197,9 @@ table.ozet td.sayi.soluk{font-weight:600;color:#b9a48e}
 .oyun-ad:hover b{color:var(--vurgu2)}
 .t-ikon{width:38px;height:38px;border-radius:10px;flex:none;object-fit:cover;box-shadow:0 2px 5px -2px rgba(61,34,16,.35)}
 .t-ikon.yedek{display:inline-grid;place-items:center;background:#f08a24;color:#fff;font:700 16px Fredoka,sans-serif}
-.magaza{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;cursor:help}
+.magaza{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;cursor:default}
 .magaza.yayin{background:#dcefe1;color:var(--yesil)}.magaza.test{background:#f5ecc9;color:var(--sari)}.magaza.web{background:#e4ecf6;color:#3b6aa0}
 td.dugmeler{white-space:nowrap}td.dugmeler a{margin-right:6px}
 .kucuk{font-size:12.5px;margin-top:8px}
+.magaza.inceleme{background:#e9e1f6;color:#6a4aa0}.magaza.yok{background:transparent;color:#c2ad96;font-weight:700;cursor:default}
+.magaza[title]{text-decoration:underline dotted;text-underline-offset:3px}
