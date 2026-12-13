@@ -166,12 +166,22 @@ async function ozetYukle(taze) {
     if (!r.ok) throw new Error("durum " + r.status);
     OZET = await r.json(); OZET_HATA = "";
   } catch (e) { OZET_HATA = "Günlük sayılar şu an çekilemedi."; }
-  if (V && ROTA === "genel") genelCiz();
+  if (V) { menuCiz(); if (ROTA === "genel") genelCiz(); }
+}
+/* tablo ve sol menü aynı sırayı kullanır: mağaza kademesi, MindSharp başta, sonra bugün açan / oynayan */
+function siraliKodlar() {
+  return oyunlar().map(([k]) => k).sort((a, b) => {
+    const ma = magazaSira(a), mb = magazaSira(b);
+    if (ma !== mb) return ma - mb;
+    if (a === "mindsharp") return -1; if (b === "mindsharp") return 1;
+    const x = (OZET && OZET.oyunlar[a]) || {}, y = (OZET && OZET.oyunlar[b]) || {};
+    return (y.acan || 0) - (x.acan || 0) || (y.oynayan || 0) - (x.oynayan || 0);
+  });
 }
 function menuCiz() {
   const a = (r, t) => `<a href="#${r}" data-r="${r}" class="${ROTA === r ? "secili" : ""}">${esc(t)}</a>`;
   $("menu").innerHTML = a("genel", "🏠 Tüm oyunlar") + a("ortak", "Ortak kurallar") +
-    `<div class="baslik">Oyunlar ve uygulamalar</div>` + oyunlar().map(([k, o]) => a("oyun/" + k, o.ad).replace(">" + esc(o.ad) + "<", `>${ikon(k, "m-ikon")}<span>${esc(o.ad)}</span><`)).join("") +
+    `<div class="baslik">Oyunlar ve uygulamalar</div>` + siraliKodlar().map((k) => [k, V.sema.oyunlar[k]]).map(([k, o]) => a("oyun/" + k, o.ad).replace(">" + esc(o.ad) + "<", `>${ikon(k, "m-ikon")}<span>${esc(o.ad)}</span><`)).join("") +
     `<div class="baslik">Kampanyalar</div>` + a("filmler", "🎬 Tanıtım filmleri") + a("push", "Push kampanyaları") + a("mesajlar", "MindSharp mesajları") +
     `<div class="baslik">Kayıt</div>` + a("gecmis", "Geçmiş");
 }
@@ -196,13 +206,7 @@ const sayiTr = (x) => Number(x || 0).toLocaleString("tr-TR");
 function ozetTablo() {
   const gun = OZET ? OZET.gun : new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
   let ms = 0; if (OZET) Object.values(OZET.oyunlar).forEach((v) => { if (v && v.guncelMs > ms) ms = v.guncelMs; });
-  const L = oyunlar().map(([k]) => k).sort((a, b) => {
-    const ma = magazaSira(a), mb = magazaSira(b);
-    if (ma !== mb) return ma - mb;
-    if (a === "mindsharp") return -1; if (b === "mindsharp") return 1;
-    const x = (OZET && OZET.oyunlar[a]) || {}, y = (OZET && OZET.oyunlar[b]) || {};
-    return (y.acan || 0) - (x.acan || 0) || (y.oynayan || 0) - (x.oynayan || 0);
-  });
+  const L = siraliKodlar();
   let h = `<div class="ozet-bas"><span>Bugün · ${gun.split("-").reverse().join(".")}${ms ? " · son güncelleme " + new Date(ms).toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul"}) : ""}</span>${OZET_HATA ? `<span class="hata-kisa">${esc(OZET_HATA)}</span>` : ""}</div>`;
   h += `<div class="ozet-kutu"><table class="ozet"><thead><tr><th class="sol">Oyun</th><th class="sol">App Store</th><th class="sol">Google Play</th>
     <th>Bugün açan<small>oyunu açan cihaz</small></th><th>Bugün oynayan<small>en az bir bölüm / tur</small></th>
