@@ -1,0 +1,5 @@
+/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY

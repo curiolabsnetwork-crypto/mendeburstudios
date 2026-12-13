@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Sobe! · Bugün</title>
+<meta name="theme-color" content="#0f2418">
+<link rel="icon" href="/img/sobe.png">
+<!-- SOBE-PANO: veri sobePano (mindsharp-native functions/sobePano.js), RTDB saklambac/ salt okuma. Yalniz toplamlar + oyunda zaten acik liderlik takma adlari. -->
+<style>
+  :root{--bg:#0f2418;--panel:rgba(10,28,18,.88);--line:rgba(170,220,140,.22);--ink:#eef6e8;--dim:#a9c3a0;--acc:#ffd166;--bar:#7bc96f;--bar2:#f4a259;--iyi:#7bd88f;--kotu:#ff8a7a}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#24502f 0%,#0f2418 60%,#0a1a11 100%) fixed;color:var(--ink);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;
+    padding:12px 10px calc(34px + env(safe-area-inset-bottom,0px))}
+  .shell{max-width:820px;margin:0 auto}
+  header{display:flex;align-items:center;gap:10px;margin:6px 2px 12px}
+  header img{width:42px;height:42px;border-radius:10px;flex:none}
+  header .tt{flex:1;min-width:0}
+  h1{margin:0;font-size:21px;font-weight:900;line-height:1.15}
+  .sub{font-size:12px;color:var(--dim);margin-top:3px;font-weight:700}
+  .btn{flex:none;background:rgba(0,0,0,.35);border:2px solid var(--line);color:var(--acc);border-radius:12px;min-width:42px;height:42px;
+    font:inherit;font-size:16px;font-weight:900;cursor:pointer;padding:0 10px}
+  .btn:active{background:rgba(255,209,102,.15)}
+  .btn.don{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+  .gunsec{display:flex;gap:6px;margin:0 0 14px}
+  .gunsec input{flex:1;min-width:0;height:42px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:14px;font-weight:800;color-scheme:dark}
+  .durum{font-size:13px;color:var(--dim);margin:0 4px 10px}
+  .sec{margin:0 0 18px}
+  .sec>h2{margin:0 0 9px;font-size:13px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:8px}
+  .sec>h2 .ln{flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;gap:9px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .kart{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+  .kart .lb{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.4px;text-transform:uppercase;line-height:1.3;min-height:28px}
+  .kart .vl{font-size:29px;font-weight:900;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kart .vl.g{color:var(--acc)}
+  .kart .ek{font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:700;line-height:1.35}
+  .up{color:var(--iyi)}.down{color:var(--kotu)}
+  .panel{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:13px;margin-top:9px}
+  .panel h3{margin:0 0 10px;font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:.4px}
+  .kaydir{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;font-weight:800}
+  tr:last-child td{border-bottom:0}
+  .gri{color:var(--dim)}
+  .not{font-size:12px;color:var(--dim);margin:8px 2px 0;line-height:1.45}
+  .sekme{display:flex;gap:6px;margin:0 0 9px;flex-wrap:wrap}
+  .sekme button{-webkit-appearance:none;appearance:none;background:#0b1f14;border:2px solid var(--line);color:var(--dim);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .sekme button.on{color:#1a1206;background:var(--acc);border-color:var(--acc)}
+  .lbler{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:600px){.lbler{grid-template-columns:1fr 1fr}}
+  .lbler ol{margin:0;padding:0;list-style:none;counter-reset:s}
+  .lbler li{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.07);counter-increment:s;font-size:14px}
+  .lbler li:last-child{border-bottom:0}
+  .lbler li:before{content:counter(s);width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex:none}
+  .lbler li:nth-child(1):before{background:#e9b949;color:#1a1206}.lbler li:nth-child(2):before{background:#c9d1d6;color:#1a1206}.lbler li:nth-child(3):before{background:#c98b55;color:#1a1206}
+  .lbler li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .lbler li b{font-variant-numeric:tabular-nums}
+  .bos{color:var(--dim);font-size:13px;padding:6px 2px}
+  /* cubuk grafik: tek seri, tek renk; uzerine gelince deger */
+  .cg{position:relative;display:flex;align-items:flex-end;gap:2px;height:120px;padding:4px 0 0;border-bottom:1px solid rgba(255,255,255,.18)}
+  .cg div{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
+  .cg div i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:1px}
+  .cg div.bu i{background:var(--acc)}
+  .cg div:hover i{filter:brightness(1.25)}
+  .cgx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:4px}
+  .ipucu{position:fixed;pointer-events:none;background:#06120b;border:1px solid var(--line);color:#fff;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;z-index:9;display:none;white-space:nowrap}
+  .cubuk2{display:flex;height:26px;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.35);gap:2px}
+  .cubuk2 span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;color:#10200f;white-space:nowrap;overflow:hidden;min-width:0}
+  .lej{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--dim)}
+  .lej i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  a{color:var(--acc)}
+  .sekmeUst{display:flex;gap:6px;margin:0 0 12px}
+  .sekmeUst button{flex:1;-webkit-appearance:none;appearance:none;background:#0b1f14;border:2px solid var(--line);color:var(--dim);border-radius:12px;height:40px;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
+  .sekmeUst button.on{background:var(--acc);border-color:var(--acc);color:#1a1206}
+  .ara{width:100%;height:40px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:14px;margin:0 0 9px}
+  .rozet{display:inline-block;font-size:10.5px;font-weight:900;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+  .rozet.yeni{background:var(--iyi);color:#0b1f14}.rozet.eski{background:rgba(255,255,255,.12);color:var(--dim)}
+  .huni td:nth-child(2){width:45%}
+  .hb{height:14px;border-radius:4px;background:var(--bar);min-width:2px}
+  .alt{text-align:center;margin-top:18px;font-size:12px;color:var(--dim)}
+</style>
+<script type="module">/* PANO-YETKI 13 Ara 2026: girişsiz açılmaz */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const a = getAuth(initializeApp({apiKey: ["AIzaSyBqtoU6Drecy", "hCvjYoWOtOcCyadNMDu5dY"].join(""), authDomain: "mindsharp-af404.firebaseapp.com", projectId: "mindsharp-af404", appId: "1:520056575924:web:4aff3dbee97a38650cc4e1"}));
+const k = onAuthStateChanged(a, (u) => { k(); if (!u) location.replace("/dashboard/?geri=" + encodeURIComponent(location.pathname)); else document.documentElement.style.visibility = ""; });
+</script>
+<script>document.documentElement.style.visibility = "hidden";</script>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <img src="/img/sobe.png" alt="">
+    <div class="tt"><h1 id="baslik">Sobe! · Bugün</h1><div class="sub" id="ustBilgi">yükleniyor…</div></div>
+    <button class="btn don" id="btnYenile" title="Yenile">⟳</button>
+  </header>
+  <div class="gunsec">
+    <button class="btn" id="gGeri" title="Önceki gün">‹</button>
+    <input type="date" id="gSec">
+    <button class="btn" id="gIleri" title="Sonraki gün">›</button>
+    <button class="btn" id="gBugun">Bugün</button>
+  </div>
+  <div class="sekmeUst" id="ustSekme" hidden><button class="on" data-s="ozet">Özet</button><button data-s="kisi">Oyuncular</button></div>
+  <div class="durum" id="durum">Veriler çekiliyor…</div>
+
+  <div id="kisiSekme" hidden>
+    <div class="grid" style="margin-bottom:9px">
+      <div class="kart"><div class="lb">Bugün oynayan / görünen</div><div class="vl g" id="kTop">–</div><div class="ek" id="kTopEk"></div></div>
+      <div class="kart"><div class="lb">Yeni gelen</div><div class="vl" id="kYeni">–</div><div class="ek">ilk kez bugün</div></div>
+      <div class="kart"><div class="lb">Toplam tur</div><div class="vl" id="kTur">–</div><div class="ek" id="kTurEk"></div></div>
+      <div class="kart"><div class="lb">Ülke sayısı</div><div class="vl" id="kUlke">–</div><div class="ek" id="kUlkeEk"></div></div>
+    </div>
+    <input class="ara" id="kAra" placeholder="İsim, ülke, platform ya da kaynak ara…">
+    <div class="sekme" id="kFiltre"><button data-f="hepsi" class="on">Hepsi</button><button data-f="yeni">Yalnız yeniler</button><button data-f="oynayan">Tur oynayanlar</button></div>
+    <div class="panel" style="margin-top:0"><div class="kaydir"><table id="kTablo"></table></div></div>
+    <p class="not">Bu liste yalnız gizli linkle açılır. İsim: oyuncunun oyunda seçtiği takma ad (liderlik tablosu ya da arkadaş profili); #sayı oyundaki etiketidir. Tur, platform, ülke ve kaynak 1.1.0 ve sonrası sürümlerden gelir; App Store 1.0.1 oyuncuları yalnız günün skoruyla görünür. Ülke telefonun dil ayarından, şehir saat diliminden gelir.</p>
+  </div>
+
+  <div id="icerik" hidden>
+    <div class="sec">
+      <h2>🌲 Genel (tüm sürümler) <span class="ln"></span></h2>
+      <div class="grid">
+        <div class="kart"><div class="lb">Uygulama açılışı</div><div class="vl g" id="tAcilis">–</div><div class="ek" id="tAcilisEk"></div></div>
+        <div class="kart"><div class="lb">Oyun başlatma</div><div class="vl" id="tOyun">–</div><div class="ek" id="tOyunEk"></div></div>
+        <div class="kart"><div class="lb">Oynanan tur</div><div class="vl" id="tTur">–</div><div class="ek" id="tTurEk"></div></div>
+        <div class="kart"><div class="lb">Online oyun</div><div class="vl" id="tOnline">–</div><div class="ek" id="tOnlineEk"></div></div>
+      </div>
+      <div class="panel">
+        <h3>Hangi mod oynanıyor? (başlatılan tur)</h3>
+        <div class="cubuk2" id="modCb"></div>
+        <div class="lej"><span><i style="background:var(--bar)"></i>Mantar Avı</span><span><i style="background:var(--bar2)"></i>Saklambaç</span></div>
+        <div class="kaydir" style="margin-top:10px"><table id="tMod"></table></div>
+      </div>
+      <p class="not">Bu bölüm her sürümden gelen sayaçlar (web, App Store 1.0.x, 1.1.x). Gün, oyuncunun telefonundaki tarihtir.</p>
+    </div>
+
+    <div class="sec">
+      <h2>📱 Oyuncular (1.1.0 ve sonrası) <span class="ln"></span></h2>
+      <div class="grid">
+        <div class="kart"><div class="lb">Açan cihaz</div><div class="vl g" id="oAcan">–</div><div class="ek" id="oAcanEk"></div></div>
+        <div class="kart"><div class="lb">İlk kez gelen</div><div class="vl" id="oYeni">–</div><div class="ek" id="oYeniEk"></div></div>
+        <div class="kart"><div class="lb">Tur oynayan</div><div class="vl" id="oOyn">–</div><div class="ek" id="oOynEk"></div></div>
+        <div class="kart"><div class="lb">Medyan süre / cihaz</div><div class="vl" id="oSure">–</div><div class="ek" id="oSureEk"></div></div>
+      </div>
+      <div class="panel"><h3>Yeni gelenler ertesi gün döndü mü? (D1 / D7)</h3><div class="kaydir"><table id="tKohort"></table></div></div>
+      <div class="panel"><h3>Saat saat açan cihaz (İstanbul saati, ilk açılış)</h3><div class="cg" id="cgSaat"></div><div class="cgx"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div>
+      <div class="panel"><h3>Oynayanlar: yeni mi, eski mi?</h3><div class="cubuk2" id="yeCb"></div>
+        <div class="lej"><span><i style="background:var(--iyi)"></i>Yeni</span><span><i style="background:#6c8f9e"></i>Eski</span></div></div>
+      <p class="not" id="olcumNot"></p>
+    </div>
+
+    <div class="sec">
+      <h2>🧭 Yeni gelenler nereden? <span class="ln"></span></h2>
+      <div class="lbler">
+        <div class="panel" style="margin-top:0"><h3>Kaynak (ilk açılış)</h3><div class="kaydir"><table id="tKaynak"></table></div></div>
+        <div class="panel" style="margin-top:0"><h3>Ülke ve platform</h3><div class="kaydir"><table id="tYeniUlke"></table></div></div>
+      </div>
+      <p class="not">Kaynak takibi 1.1.1 ile geliyor (link parametresi utm_source/src/ref, davet ve oda linki, bot daveti, web'de yönlendiren site). Daha eski sürümler “bilinmiyor” görünür. Mağaza linklerine ?utm_source=instagram gibi etiket eklenirse burada ayrı satır olur.</p>
+    </div>
+
+    <div class="sec">
+      <h2>🌱 İlk oturum (yeni gelenler) <span class="ln"></span></h2>
+      <div class="panel" style="margin-top:0"><div class="kaydir"><table class="huni" id="tFtue"></table></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>📨 Davet ve oyun daveti <span class="ln"></span></h2>
+      <div class="lbler">
+        <div class="panel" style="margin-top:0"><h3>Arkadaş daveti (cihaz)</h3><div class="kaydir"><table id="tDavet"></table></div></div>
+        <div class="panel" style="margin-top:0"><h3>Oyun daveti (1.1.1) ve ebeveyn kapısı</h3><div class="kaydir"><table id="tBotDavet"></table></div></div>
+      </div>
+      <div class="panel"><h3>Turlar nasıl bitti?</h3><div class="kaydir"><table id="tNeden"></table></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>🟢 Şu an çevrimiçi <span class="ln"></span></h2>
+      <div class="grid">
+        <div class="kart"><div class="lb">Açık oda</div><div class="vl g" id="aOda">–</div><div class="ek" id="aOdaEk"></div></div>
+        <div class="kart"><div class="lb">Odadaki oyuncu</div><div class="vl" id="aOyuncu">–</div><div class="ek">gerçek oyuncu</div></div>
+        <div class="kart"><div class="lb">Eşleşme bekleyen</div><div class="vl" id="aBekle">–</div><div class="ek">Hemen Oyna kuyruğu</div></div>
+        <div class="kart"><div class="lb">Oyunda / lobide</div><div class="vl" id="aDurum">–</div><div class="ek" id="aDurumEk"></div></div>
+      </div>
+      <p class="not">Bu bölüm her zaman şu anı gösterir (seçili günden bağımsız).</p>
+    </div>
+
+    <div class="sec">
+      <h2>🏆 Liderlik tabloları <span class="ln"></span></h2>
+      <div class="sekme" id="lbSekme"><button data-p="gun" class="on">Bugün</button><button data-p="hafta">Bu hafta</button><button data-p="tum">Tüm zamanlar</button></div>
+      <div class="lbler">
+        <div class="panel" style="margin-top:0"><h3>🍄 Mantar Avı <span class="gri" id="lbMk"></span></h3><ol id="lbM"></ol></div>
+        <div class="panel" style="margin-top:0"><h3>🙈 Saklambaç <span class="gri" id="lbSk"></span></h3><ol id="lbS"></ol></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>📈 Son 30 gün · açılış <span class="ln"></span></h2>
+      <div class="panel" style="margin-top:0"><div class="cg" id="cg30"></div><div class="cgx" id="cg30x"></div>
+        <div class="kaydir" style="margin-top:10px"><table id="t30"></table></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>🔔 Bildirim, arkadaş, davet <span class="ln"></span></h2>
+      <div class="grid">
+        <div class="kart"><div class="lb">Bildirim izni veren</div><div class="vl g" id="pIzin">–</div><div class="ek" id="pIzinEk"></div></div>
+        <div class="kart"><div class="lb">Arkadaşı olan cihaz</div><div class="vl" id="sArk">–</div><div class="ek" id="sArkEk"></div></div>
+        <div class="kart"><div class="lb">Bekleyen davet</div><div class="vl" id="sDavet">–</div><div class="ek">açılmamış</div></div>
+        <div class="kart"><div class="lb">İsim şikâyeti</div><div class="vl" id="sBildir">–</div><div class="ek">incelenecek</div></div>
+      </div>
+      <div class="panel"><h3>Bugünkü olaylar</h3><div class="kaydir"><table id="tOlay"></table></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>🧸 Karakter seçimi <span class="ln"></span></h2>
+      <div class="panel" style="margin-top:0"><div class="kaydir"><table id="tKarakter"></table></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>⚠️ Hatalar ve platform <span class="ln"></span></h2>
+      <div class="panel" style="margin-top:0"><h3>Uygulama hataları (bugün)</h3><div class="kaydir"><table id="tHata"></table></div></div>
+      <div class="panel"><h3>Platform, sürüm, ülke</h3><div class="kaydir"><table id="tPlat"></table></div></div>
+    </div>
+
+    <p class="not">Sayılar cihaz bazında (bir telefon bir kişi); test cihazları ve 800 ms içindeki tekrar olaylar sayılmaz. “Gün” İstanbul günüdür. Medyan süre: aralarında 2 dakikadan az olan olaylar arası süre toplamı. Liderlik tablolarındaki isimler oyuncuların oyunda seçtiği takma adlardır; cihaz kimliği gösterilmez. Veri her açılışta tazelenir (en çok 1 dk önbellek).</p>
+    <div class="alt"><a href="/dashboard/">← Tüm oyunlar</a> · <a href="https://mindsharp.co/guncelskorlar/bugun/">MindSharp panosu</a></div>
+  </div>
+</div>
+<div class="ipucu" id="ipucu"></div>
+<script>
+(function(){
+  "use strict";
+  var API = "https://europe-west1-mindsharp-af404.cloudfunctions.net/sobePano";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var n = function(x){ return x == null ? "–" : Number(x).toLocaleString("tr-TR"); };
+  var yz = function(a, b){ if (!b) return '<span class="gri">–</span>'; var t = "%" + Math.round(100 * a / b) + ' <span class="gri">(' + a + "/" + b + ")</span>"; return b < 30 ? '<span class="gri">' + t + "</span>" : t; };
+  var istGun = function(ms){ return new Date(ms + 3 * 3600e3).toISOString().slice(0, 10); };
+  var gunEkle = function(g, k){ return new Date(Date.parse(g + "T12:00:00Z") + k * 864e5).toISOString().slice(0, 10); };
+  var tr = function(g){ var p = g.split("-"); return p[2] + "." + p[1]; };
+  var BUGUN = istGun(Date.now()), GUN = BUGUN, VERI = null, LBP = "gun";
+  var ANAHTAR = null;
+  try { var km = location.hash.match(/k=([a-z0-9]+)/); if (km) { localStorage.setItem("sobePanoK", km[1]); history.replaceState(null, "", location.pathname); } ANAHTAR = localStorage.getItem("sobePanoK"); } catch (e) {}
+  var m = location.hash.match(/(\d{4}-\d{2}-\d{2})/); if (m && m[1] <= BUGUN) GUN = m[1];
+  var SEKME = "ozet", KFILTRE = "hepsi";
+  var MODAD = {mantar: "Mantar Avı", sobe: "Saklambaç"};
+  var KARAKTER = {deniz: "Deniz", ozgur: "Özgür", can: "Can", kemal: "Kemal", kerem: "Kerem", lale: "Lale", nilay: "Nilay"};
+
+  function kiyas(a, b){
+    if (b == null) return "";
+    if (!b) return a ? '<span class="up">dün 0</span>' : "dün 0";
+    var f = Math.round(100 * (a - b) / b);
+    return f === 0 ? "dünle aynı (" + b + ")" : '<span class="' + (f > 0 ? "up" : "down") + '">' + (f > 0 ? "▲ +" : "▼ ") + f + "%</span> · dün " + b;
+  }
+  function tablo(id, bas, satir, bosMetin){
+    $(id).innerHTML = satir.length ? "<tr>" + bas.map(function(h){ return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>" +
+      satir.map(function(r){ return "<tr>" + r.map(function(c){ return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("")
+      : '<tr><td class="gri">' + (bosMetin || "Bu gün için veri yok.") + "</td></tr>";
+  }
+  function cubuk(id, degerler, etiket, vurgu){
+    var mx = Math.max.apply(null, degerler.concat([1]));
+    $(id).innerHTML = degerler.map(function(v, i){
+      return '<div data-t="' + esc(etiket(i, v)) + '"' + (vurgu === i ? ' class="bu"' : "") + '><i style="height:' + (v ? Math.max(2, 100 * v / mx) : 0) + '%"></i></div>';
+    }).join("");
+  }
+  var ip = $("ipucu");
+  document.addEventListener("mousemove", function(e){
+    var d = e.target.closest && e.target.closest(".cg div");
+    if (!d){ ip.style.display = "none"; return; }
+    ip.textContent = d.getAttribute("data-t"); ip.style.display = "block";
+    ip.style.left = Math.min(e.clientX + 12, innerWidth - ip.offsetWidth - 6) + "px"; ip.style.top = (e.clientY - 34) + "px";
+  });
+  document.addEventListener("touchstart", function(e){
+    var d = e.target.closest && e.target.closest(".cg div"); if (!d){ ip.style.display = "none"; return; }
+    var r = d.getBoundingClientRect(); ip.textContent = d.getAttribute("data-t"); ip.style.display = "block";
+    ip.style.left = Math.max(6, Math.min(r.left - 30, innerWidth - ip.offsetWidth - 6)) + "px"; ip.style.top = (r.top - 34) + "px";
+  }, {passive: true});
+
+  function lbCiz(){
+    if (!VERI) return;
+    [["mantar", "lbM", "lbMk"], ["sobe", "lbS", "lbSk"]].forEach(function(x){
+      var l = VERI.lb[x[0]] || {}, liste = l[LBP] || [];
+      $(x[1]).innerHTML = liste.length ? liste.map(function(r){ return "<li><span>" + esc(r.a) + "</span><b>" + n(r.s) + "</b></li>"; }).join("") : '<li class="bos" style="counter-increment:none">Henüz skor yok.</li>';
+      $(x[2]).textContent = LBP === "gun" ? "· " + (l.gunKisi || 0) + " kişi" : LBP === "hafta" ? "· " + (l.haftaKisi || 0) + " kişi" : "";
+    });
+  }
+  document.querySelectorAll("#lbSekme button").forEach(function(b){
+    b.onclick = function(){ LBP = b.getAttribute("data-p"); document.querySelectorAll("#lbSekme button").forEach(function(x){ x.classList.toggle("on", x === b); }); lbCiz(); };
+  });
+
+  function ciz(v){
+    VERI = v;
+    var t = v.tum, b = t.bugun || {}, d = t.dun || {};
+    var tur = function(s){ return (s.tur_mantar || 0) + (s.tur_sobe || 0); }, onl = function(s){ return (s.online_mantar || 0) + (s.online_sobe || 0); };
+    $("baslik").textContent = "Sobe! · " + (v.bugunMu ? "Bugün" : tr(v.gun) + "." + v.gun.slice(0, 4));
+    $("ustBilgi").textContent = (v.bugunMu ? "Bugün " + tr(v.gun) + " · " : "") + "güncellendi " + new Date(v.guncelMs).toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul"}) + " (İstanbul)";
+    $("tAcilis").textContent = n(b.acilis || 0); $("tAcilisEk").innerHTML = kiyas(b.acilis || 0, d.acilis || 0);
+    $("tOyun").textContent = n(b.oyun || 0); $("tOyunEk").innerHTML = kiyas(b.oyun || 0, d.oyun || 0);
+    $("tTur").textContent = n(tur(b)); $("tTurEk").innerHTML = kiyas(tur(b), tur(d));
+    $("tOnline").textContent = n(onl(b)); $("tOnlineEk").innerHTML = kiyas(onl(b), onl(d));
+    var tm = b.tur_mantar || 0, ts = b.tur_sobe || 0, top = tm + ts;
+    $("modCb").innerHTML = top ? '<span style="width:' + (100 * tm / top) + '%;background:var(--bar)">' + (tm ? "%" + Math.round(100 * tm / top) : "") + '</span><span style="width:' + (100 * ts / top) + '%;background:var(--bar2)">' + (ts ? "%" + Math.round(100 * ts / top) : "") + "</span>" : '<span style="width:100%;color:var(--dim)">bugün tur yok</span>';
+    var ob = (v.olay.bugun || {}).mod || {};
+    tablo("tMod", ["Mod", "Tek başına başlatma", "Online başlatma", "Tur", "Tüm zamanlar tur", "Bitirdi (1.1+)"], ["mantar", "sobe"].map(function(k){
+      var o = ob[k] || {};
+      return ["<b>" + MODAD[k] + "</b>", n(b["tek_" + k] || 0), n(b["online_" + k] || 0), n(b["tur_" + k] || 0), n((t.toplam || {})["tur_" + k] || 0), o.basla ? yz(o.bitti, o.basla) : '<span class="gri">–</span>'];
+    }));
+
+    var o = v.olay.bugun, od = v.olay.dun || {};
+    $("oAcan").textContent = n(o.acan); $("oAcanEk").innerHTML = kiyas(o.acan, od.acan);
+    $("oYeni").textContent = n(o.yeni); $("oYeniEk").innerHTML = "tur oynayan " + yz(o.yeniOynayan, o.yeni);
+    $("oOyn").textContent = n(o.oynayan); $("oOynEk").innerHTML = yz(o.oynayan, o.acan) + " açanların";
+    $("oSure").textContent = o.medyanDk == null ? "–" : String(o.medyanDk).replace(".", ",") + " dk"; $("oSureEk").innerHTML = od.medyanDk == null ? "" : "dün " + String(od.medyanDk).replace(".", ",") + " dk";
+    tablo("tKohort", ["İlk geldiği gün", "Yeni", "Ertesi gün (D1)", "7 gün sonra (D7)"], v.olay.kohort.slice().reverse().map(function(r){
+      return [tr(r.gun), r.yeni, r.d1 == null ? '<span class="gri">…</span>' : yz(r.d1, r.yeni), r.d7 == null ? '<span class="gri">…</span>' : yz(r.d7, r.yeni)];
+    }), "Henüz kohort yok (ölçüm " + (v.olay.olcumBas ? tr(v.olay.olcumBas) : "yeni") + " tarihinde başladı).");
+    cubuk("cgSaat", o.saat, function(i, x){ return String(i).padStart(2, "0") + ":00 · " + x + " cihaz"; });
+    $("olcumNot").textContent = "Cihaz bazlı ölçüm 1.1.0 sürümüyle geldi (ilk veri " + (v.olay.olcumBas ? tr(v.olay.olcumBas) : "–") + "). App Store'da 1.1.0 onaylanana kadar iPhone oyuncularının çoğu bu bölümde görünmez; Genel bölümü onları da sayar.";
+
+    var yn = o.yeniOynayan || 0, es = o.eskiOynayan || 0, ye = yn + es;
+    $("yeCb").innerHTML = ye ? '<span style="width:' + (100 * yn / ye) + '%;background:var(--iyi)">' + (yn ? yn + " yeni" : "") + '</span><span style="width:' + (100 * es / ye) + '%;background:#6c8f9e">' + (es ? es + " eski" : "") + "</span>" : '<span style="width:100%;color:var(--dim)">bugün tur oynayan yok</span>';
+    var sirala = function(obj){ return Object.keys(obj || {}).sort(function(x, y){ return obj[y] - obj[x]; }); };
+    var KAYNAKAD = {dogrudan: "Doğrudan (mağaza / ikon)", oda_linki: "Oda linki", push_davet: "Davet bildirimi", bot_davet: "Oyun daveti", web_link: "Web linki"};
+    tablo("tKaynak", ["Kaynak", "Yeni cihaz"], sirala(o.yeniKaynak).map(function(k){ return [esc(KAYNAKAD[k] || k), n(o.yeniKaynak[k])]; }), "Bugün yeni gelen yok.");
+    var uy = sirala(o.yeniBolge).map(function(k){ return ["Ülke: " + esc(k === "?" ? "bilinmiyor" : k), n(o.yeniBolge[k])]; })
+      .concat(sirala(o.yeniPlat).map(function(k){ return ["Platform: " + esc(k), n(o.yeniPlat[k])]; }));
+    tablo("tYeniUlke", ["", "Yeni cihaz"], uy, "Bugün yeni gelen yok.");
+    var f = o.ftue || {}, fy = f.yeni || 0;
+    var huni = function(ad, x){ return [esc(ad), '<div class="hb" style="width:' + (fy ? Math.max(2, 100 * x / fy) : 0) + '%"></div>', yz(x, fy)]; };
+    tablo("tFtue", ["Adım", "", "Yeni gelenlerin"], fy ? [huni("Açtı", fy), huni("Oyun yüklendi", f.yuklendi || 0), huni("İlk turu başlattı", f.ilkTur || 0), huni("Bir turu bitirdi", f.turBitti || 0), huni("2. tura başladı", f.ikinciTur || 0), huni("Oda kurdu / katıldı", f.odaKur || 0)] : [], "Bugün yeni gelen yok.");
+    var dv = o.davet || {}, bd = o.botDavet || {}, eb = o.ebeveyn || {};
+    tablo("tDavet", ["Adım", "Cihaz"], [["Davet gönderdi", n(dv.gonder)], ["Davet gördü", n(dv.gor)], ["Kabul etti", dv.gor ? yz(dv.kabul, dv.gor) : n(dv.kabul)], ["Sonra dedi", n(dv.sonra)]]);
+    tablo("tBotDavet", ["Adım", "Cihaz"], [["Oyun daveti gördü", n(bd.gor)], ["Kabul etti", bd.gor ? yz(bd.kabul, bd.gor) : n(bd.kabul)], ["Reddetti", n(bd.red)], ["Ebeveyn kapısını denedi", n(eb.deneme)], ["Kapıdan geçti", eb.deneme ? yz(eb.gecti, eb.deneme) : n(eb.gecti)]]);
+    var NEDEN = {"kursu": "Mantar: kürsüye çıktı", "nadir-mantar": "Mantar: nadir mantar", "ebe-basari": "Saklambaç: ebe olarak buldu", "arkadas": "Saklambaç: arkadaşını kurtardı", "kurtuldu": "Saklambaç: saklanıp kurtuldu", "?": "Diğer (kaybetti)"};
+    var nd = [];
+    ["mantar", "sobe"].forEach(function(k){ var x = (ob[k] || {}).neden || {}; Object.keys(x).forEach(function(r){ nd.push([esc(MODAD[k]), esc(NEDEN[r] || r), n(x[r])]); }); });
+    tablo("tNeden", ["Mod", "Sonuç", "Tur"], nd, "Bugün biten tur yok (1.1.0+).");
+
+    if (v.oyuncular) { $("ustSekme").hidden = false; kisiCiz(); }
+
+    var a = v.anlik;
+    $("aOda").textContent = n(a.oda); $("aOdaEk").textContent = Object.keys(a.mod).map(function(k){ return (MODAD[k] || k) + " " + a.mod[k]; }).join(" · ") || "şu an yok";
+    $("aOyuncu").textContent = n(a.oyuncu); $("aBekle").textContent = n(a.bekleyen);
+    $("aDurum").textContent = a.oyunda + " / " + a.lobi; $("aDurumEk").textContent = "oda";
+
+    lbCiz();
+
+    var s30 = t.son30, sx = s30.map(function(x){ return x.acilis; });
+    cubuk("cg30", sx, function(i, x){ var r = s30[i]; return tr(r.gun) + " · " + x + " açılış · " + r.tur + " tur"; }, s30.length - 1);
+    $("cg30x").innerHTML = "<span>" + tr(s30[0].gun) + "</span><span>" + tr(s30[14].gun) + "</span><span>" + tr(s30[29].gun) + "</span>";
+    tablo("t30", ["Gün", "Açılış", "Oyun başlatma", "Tur", "Online"], s30.slice(-14).reverse().map(function(r){ return [tr(r.gun), n(r.acilis), n(r.oyun), n(r.tur), n(r.online)]; }));
+
+    var p = v.push;
+    $("pIzin").textContent = n(p.izinli); $("pIzinEk").innerHTML = yz(p.izinli, p.toplam) + " soruldu · " + Object.keys(p.plat).map(function(k){ return k + " " + p.plat[k]; }).join(", ");
+    $("sArk").textContent = n(v.sosyal.arkadasliCihaz); $("sArkEk").textContent = v.sosyal.arkadaslik + " arkadaşlık";
+    $("sDavet").textContent = n(v.sosyal.davetBekleyen); $("sBildir").textContent = n(v.sosyal.bildirim);
+    var OLAYAD = {acilis: "Açılış", ilk_acilis: "İlk açılış", tur_basla: "Tur başladı", tur_bitti: "Tur bitti", ilk_tur_oto: "İlk tur (otomatik)", hemen_oyna: "Hemen Oyna", oda_kur: "Oda kurdu", oda_katil: "Odaya katıldı",
+      arka_plan: "Arka plana aldı", on_plan: "Geri döndü", yuklendi: "Yüklendi", push_izin: "Bildirim izni cevabı", push_kart: "Bildirim kartı gösterildi", push_tik: "Bildirime dokundu", push_ayar: "Bildirim ayarı",
+      arkadaslar_ac: "Arkadaşlar açıldı", arkadas_ekle: "Arkadaş ekledi", arkadas_sil: "Arkadaş sildi", davet_gonder: "Davet gönderdi", davet_gor: "Davet gördü", davet_kabul: "Davet kabul", davet_sonra: "Davet: sonra",
+      bot_davet_gor: "Oyun daveti gördü", diger_oyunlar: "Diğer oyunlar (ebeveyn kapısı)", dil_degis: "Dil değiştirdi", ayar: "Ayar", hata: "Hata", crm: "CRM"};
+    tablo("tOlay", ["Olay", "Kez", "Cihaz"], o.olaylar.map(function(x){ return [esc(OLAYAD[x.ad] || x.ad), n(x.kez), n(x.kisi)]; }), "Bugün 1.1.0+ olay yok.");
+
+    var kr = Object.keys(t.karakterTum).sort(function(x, y){ return t.karakterTum[y] - t.karakterTum[x]; });
+    tablo("tKarakter", ["Karakter", "Bugün", "Tüm zamanlar"], kr.map(function(k){ return [esc(KARAKTER[k] || k), n(t.karakter[k] || 0), n(t.karakterTum[k])]; }));
+
+    tablo("tHata", ["Hata", "Kez"], o.hata.map(function(h){ return ['<span style="white-space:normal">' + esc(h.m) + "</span>", n(h.n)]; }), "Bugün hata yok 🎉");
+    var pl = [];
+    Object.keys(o.plat).forEach(function(k){ pl.push(["Platform: " + esc(k), o.plat[k]]); });
+    Object.keys(o.surum).forEach(function(k){ pl.push(["Sürüm " + esc(k), o.surum[k]]); });
+    Object.keys(o.bolge).sort(function(x, y){ return o.bolge[y] - o.bolge[x]; }).forEach(function(k){ pl.push(["Ülke: " + esc(k), o.bolge[k]]); });
+    if (o.yuklenmeMed) pl.push(["Medyan yüklenme süresi", (o.yuklenmeMed / 1000).toFixed(1).replace(".", ",") + " sn"]);
+    tablo("tPlat", ["", "Cihaz"], pl, "Bugün 1.1.0+ cihaz yok.");
+
+    $("icerik").hidden = SEKME !== "ozet"; $("kisiSekme").hidden = SEKME !== "kisi"; $("durum").textContent = "";
+  }
+
+  function saat(ms){ return ms ? new Date(ms).toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul"}) : "–"; }
+  function kisiCiz(){
+    var L = (VERI && VERI.oyuncular) || [], q = ($("kAra").value || "").toLocaleLowerCase("tr-TR");
+    var turT = 0, ulke = {}, yeni = 0;
+    L.forEach(function(k){ turT += k.tur.mantar + k.tur.sobe; if (k.yeni) yeni++; if (k.ulke && k.ulke !== "?") ulke[k.ulke] = (ulke[k.ulke] || 0) + 1; });
+    $("kTop").textContent = n(L.length); $("kTopEk").textContent = L.filter(function(k){ return k.tur.mantar + k.tur.sobe > 0; }).length + " kişi tur oynadı";
+    $("kYeni").textContent = n(yeni); $("kTur").textContent = n(turT); $("kTurEk").textContent = L.length ? "kişi başı " + (turT / Math.max(1, L.filter(function(k){ return k.olcum; }).length)).toFixed(1).replace(".", ",") : "";
+    var uk = Object.keys(ulke).sort(function(x, y){ return ulke[y] - ulke[x]; });
+    $("kUlke").textContent = n(uk.length); $("kUlkeEk").textContent = uk.slice(0, 4).map(function(x){ return x + " " + ulke[x]; }).join(" · ");
+    var KAYNAKAD = {dogrudan: "doğrudan", oda_linki: "oda linki", push_davet: "davet bildirimi", bot_davet: "oyun daveti", web_link: "web linki"};
+    var satir = L.filter(function(k){
+      if (KFILTRE === "yeni" && !k.yeni) return false;
+      if (KFILTRE === "oynayan" && !(k.tur.mantar + k.tur.sobe)) return false;
+      if (!q) return true;
+      return [k.ad, k.etiket, k.ulke, k.sehir, k.plat, k.kaynak].join(" ").toLocaleLowerCase("tr-TR").indexOf(q) >= 0;
+    }).map(function(k){
+      var sk = [];
+      if (k.skor.mantar != null) sk.push("🍄 " + k.skor.mantar);
+      if (k.skor.sobe != null) sk.push("🙈 " + k.skor.sobe);
+      return ["<b>" + esc(k.ad || "isimsiz") + '</b> <span class="gri">#' + esc(k.etiket) + "</span>" + (k.yeni ? '<span class="rozet yeni">YENİ</span>' : k.yeni === false ? '<span class="rozet eski">eski</span>' : ""),
+        esc(k.ulke && k.ulke !== "?" ? k.ulke : "–") + (k.sehir ? ' <span class="gri">' + esc(k.sehir) + "</span>" : ""),
+        esc(k.plat || "–") + (k.surum ? ' <span class="gri">' + esc(k.surum) + "</span>" : ""),
+        k.tur.mantar ? n(k.tur.mantar) : '<span class="gri">–</span>', k.tur.sobe ? n(k.tur.sobe) : '<span class="gri">–</span>',
+        sk.join(" · ") || '<span class="gri">–</span>', k.olcum ? String(k.dk).replace(".", ",") + " dk" : '<span class="gri">–</span>',
+        k.online ? n(k.online) : '<span class="gri">–</span>', esc(k.kaynak ? (KAYNAKAD[k.kaynak] || k.kaynak) : "–"), saat(k.ilkMs) + "–" + saat(k.sonMs)];
+    });
+    tablo("kTablo", ["Oyuncu", "Ülke", "Platform", "Mantar tur", "Saklambaç tur", "Günün skoru", "Süre", "Online tur", "Kaynak", "Saat"], satir, "Bu güne ait oyuncu yok.");
+  }
+  $("kAra").oninput = kisiCiz;
+  document.querySelectorAll("#kFiltre button").forEach(function(b){ b.onclick = function(){ KFILTRE = b.getAttribute("data-f"); document.querySelectorAll("#kFiltre button").forEach(function(x){ x.classList.toggle("on", x === b); }); kisiCiz(); }; });
+  document.querySelectorAll("#ustSekme button").forEach(function(b){ b.onclick = function(){ SEKME = b.getAttribute("data-s"); document.querySelectorAll("#ustSekme button").forEach(function(x){ x.classList.toggle("on", x === b); }); $("icerik").hidden = SEKME !== "ozet"; $("kisiSekme").hidden = SEKME !== "kisi"; }; });
+
+  function yukle(){
+    $("btnYenile").classList.add("don"); $("durum").textContent = "Veriler çekiliyor…";
+    $("gSec").value = GUN; $("gSec").max = BUGUN; $("gIleri").disabled = GUN >= BUGUN;
+    fetch(API + "?gun=" + GUN + (ANAHTAR ? "&k=" + ANAHTAR : "")).then(function(r){ if (r.status === 403 && ANAHTAR) { try { localStorage.removeItem("sobePanoK"); } catch (e) {} ANAHTAR = null; throw 0; } if (!r.ok) throw 0; return r.json(); })
+      .then(function(v){ ciz(v); }).catch(function(){ $("durum").textContent = "Veri çekilemedi. Biraz sonra ⟳ ile yenile."; })
+      .then(function(){ $("btnYenile").classList.remove("don"); });
+  }
+  function git(g){ if (g > BUGUN) g = BUGUN; GUN = g; history.replaceState(null, "", g === BUGUN ? location.pathname : "#" + g); yukle(); }
+  $("gGeri").onclick = function(){ git(gunEkle(GUN, -1)); };
+  $("gIleri").onclick = function(){ git(gunEkle(GUN, 1)); };
+  $("gBugun").onclick = function(){ BUGUN = istGun(Date.now()); git(BUGUN); };
+  $("gSec").onchange = function(){ if (this.value) git(this.value); };
+  $("btnYenile").onclick = yukle;
+  yukle();
+  setInterval(function(){ if (GUN === BUGUN && !document.hidden) yukle(); }, 5 * 60e3);
+})();
+</script>
+</body>
+</html>

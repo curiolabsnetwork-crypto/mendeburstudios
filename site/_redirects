@@ -1,0 +1,16 @@
+# 13 Ara 2026: pano + kontrol tek yerde -> /dashboard (girişli)
+/pano                /dashboard/                                       301!
+/pano/               /dashboard/                                       301!
+/pano/index.html     /dashboard/                                       301!
+/pano/mindsharp/*    https://mindsharp.co/guncelskorlar/bugun/         301!
+/pano/caysaati/*     https://mindsharp.co/guncelskorlar/caysaati/      301!
+/pano/fungi/*        /dashboard/                                       301!
+/pano/skydodge/*     /dashboard/                                       301!
+/pano/*              /dashboard/pano/:splat                            301!
+/control             /dashboard/                                       301!
+/control/*           /dashboard/                                       301!
+/kontrol             /dashboard/                                       301!
+/dashboard           /dashboard/                                       301
+# kontrol paneli fonksiyonları aynı kökten (CORS değişikliği gerekmesin diye proxy)
+/dashboard/fn/kontrolOku   https://europe-west1-mindsharp-af404.cloudfunctions.net/kontrolOku   200!
+/dashboard/fn/kontrolYaz   https://europe-west1-mindsharp-af404.cloudfunctions.net/kontrolYaz   200!
