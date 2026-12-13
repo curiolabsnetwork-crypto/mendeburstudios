@@ -137,7 +137,7 @@ const MAGAZA = {
   neriman:   {ios: ["yayin", "Yayında"], play: ["yayin", "Yayında"]},
   sobe:      {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
   tabela:    {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
-  alpi:      {ios: ["test", "TestFlight"], play: ["test", "Kapalı test", "Üretim başvurusu en erken 24 Ara 2026"]},
+  alpi:      {ios: ["yayin", "Yayında", "13 Ara 2026'da App Store'da yayına girdi (com.mendebur.coban)"], play: ["test", "Kapalı test", "Üretim başvurusu en erken 24 Ara 2026"]},
   vrtigo:    {ios: ["test", "TestFlight", "App Store'a 5 Ara'da gönderildi, henüz yayında değil"], play: ["yok", "—"]},
   nelazim:   {ios: ["test", "TestFlight"], play: ["yok", "—"]},
   duzenek:   {ios: ["test", "TestFlight"], play: ["yok", "—"]},
