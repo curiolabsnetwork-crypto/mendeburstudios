@@ -156,7 +156,7 @@ function panoDugme(k, buyuk) {
   const u = panoUrl(k), cls = buyuk ? "pano-dugme buyuk" : "pano-dugme";
   if (!u) return `<span class="${cls} pasif">📊 Pano yok</span>`;
   const dis = u.startsWith("http");
-  return `<a class="${cls}" href="${u}"${dis ? ' target="_blank" rel="noopener"' : ""}>📊 Detay pano${dis ? " ↗" : ""}</a>`;
+  return `<a class="${cls}" href="${u}"${dis ? ' target="_blank" rel="noopener"' : ""} title="Detay pano">📊 ${buyuk ? "Detay pano" : "Pano"}${dis ? " ↗" : ""}</a>`;
 }
 async function ozetYukle(taze) {
   if (DEMO) return;

@@ -203,3 +203,5 @@ td.dugmeler{white-space:nowrap}td.dugmeler a{margin-right:6px}
 .kucuk{font-size:12.5px;margin-top:8px}
 .magaza.inceleme{background:#e9e1f6;color:#6a4aa0}.magaza.yok{background:transparent;color:#c2ad96;font-weight:700;cursor:default}
 .magaza[title]{text-decoration:underline dotted;text-underline-offset:3px}
+table.ozet th,table.ozet td{padding-left:9px;padding-right:9px}
+.oyun-ad{min-width:170px}
