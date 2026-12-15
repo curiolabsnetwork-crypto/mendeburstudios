@@ -138,15 +138,26 @@ const MAGAZA = {
   sobe:      {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
   tabela:    {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
   alpi:      {ios: ["yayin", "Yayında", "13 Ara 2026'da App Store'da yayına girdi (com.mendebur.coban)"], play: ["test", "Kapalı test", "Üretim başvurusu en erken 24 Ara 2026"]},
-  vrtigo:    {ios: ["test", "TestFlight", "App Store'a 5 Ara'da gönderildi, henüz yayında değil"], play: ["yok", "—"]},
-  nelazim:   {ios: ["test", "TestFlight"], play: ["yok", "—"]},
+  vrtigo:    {ios: ["yayin", "Yayında"], play: ["test", "Kapalı test"]},
+  nelazim:   {ios: ["yayin", "Yayında"], play: ["yok", "—"]},
   duzenek:   {ios: ["test", "TestFlight"], play: ["yok", "—"]},
   atu:       {ios: ["test", "TestFlight", "Yalnız iç test; mağaza planı yok"], play: ["test", "İç test"]},
   suru:      {ios: ["web", "Yalnız web"], play: ["web", "Yalnız web"]},
   muhtar:    {ios: ["web", "Yalnız web"], play: ["web", "Yalnız web"]},
 };
 const KADEME = {yayin: 0, inceleme: 1, test: 2, yok: 3, web: 4};
-const magazaSira = (k) => { const m = MAGAZA[k]; return m ? Math.min(KADEME[m.ios[0]], KADEME[m.play[0]]) : 3; };
+/* MAGAZA-OTO (15 Ara 2026): "Yayında" artık mağazanın kendisinden gelir (dashboardOzet.magaza, saatte bir App Store + Play kontrolü).
+   Mağaza yayında diyorsa elle yazılan test/inceleme kademesi ezilir; kontrol yapılamazsa elle yazılan kalır. */
+function magazaOf(k) {
+  const m = MAGAZA[k] || {ios: ["yok", "—"], play: ["yok", "—"]}, o = OZET && OZET.magaza;
+  const tek = (el, oto) => {
+    if (!oto) return el;                                   // kontrol yapılamadı
+    if (oto[k]) return ["yayin", "Yayında", "Mağazadan otomatik kontrol" + (oto[k].surum ? " · sürüm " + oto[k].surum : "")];
+    return el[0] === "yayin" ? ["yok", "—", "Mağazada bulunamadı (otomatik kontrol)"] : el;
+  };
+  return {ios: tek(m.ios, o && o.ios), play: tek(m.play, o && o.play)};
+}
+const magazaSira = (k) => { const m = magazaOf(k); return Math.min(KADEME[m.ios[0]], KADEME[m.play[0]]); };
 const rozet = (x) => `<span class="magaza ${x[0]}"${x[2] ? ` title="${esc(x[2])}"` : ""}>${esc(x[1])}</span>`;
 const NOT = {neriman: "açan = oynayan", sobe: "yalnız 1.1+ sürüm cihazları"};
 let OZET = null, OZET_HATA = "";
@@ -212,7 +223,7 @@ function ozetTablo() {
     <th>Bugün açan<small>oyunu açan cihaz</small></th><th>Bugün oynayan<small>en az bir bölüm / tur</small></th>
     <th>İlk kez oynayan<small>bugün ilk kez gelen</small></th><th>Eski oyuncu<small>daha önce de gelmiş</small></th><th class="sol">Detay</th></tr></thead><tbody>`;
   L.forEach((k) => {
-    const t = V.sema.oyunlar[k], m = MAGAZA[k] || {ios: ["yok", "—"], play: ["yok", "—"]}, v = OZET ? OZET.oyunlar[k] : undefined;
+    const t = V.sema.oyunlar[k], m = magazaOf(k), v = OZET ? OZET.oyunlar[k] : undefined;
     const hucre = (x) => v === undefined ? `<td class="sayi soluk">…</td>` : v === null ? `<td class="sayi soluk">–</td>` : `<td class="sayi">${sayiTr(x)}</td>`;
     h += `<tr><td class="sol"><a class="oyun-ad" href="#oyun/${k}">${ikon(k, "t-ikon")}<span><b>${esc(t.ad)}</b>${NOT[k] ? `<small>${NOT[k]}</small>` : ""}</span></a></td>
       <td class="sol">${rozet(m.ios)}</td><td class="sol">${rozet(m.play)}</td>
